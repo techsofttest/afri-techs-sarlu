@@ -1,0 +1,174 @@
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+
+const testimonials = [
+  {
+    name: "Mamadou Diallo",
+    role: "Directeur de Coopérative Agricole",
+    location: "Guinée",
+    rating: 5,
+    text: "L'acquisition des tracteurs Powertrac auprès d'AFRI TECHS a transformé notre rendement. Le service après-vente et la disponibilité des pièces de rechange sont impeccables.",
+    initials: "MD"
+  },
+  {
+    name: "Aissatou Barry",
+    role: "Responsable R&D Énergie Solaire",
+    location: "Conakry",
+    rating: 5,
+    text: "Leurs kits solaires autonomes ont permis d'électrifier entièrement nos bureaux régionaux avec une fiabilité remarquable. Une équipe hautement qualifiée et professionnelle.",
+    initials: "AB"
+  },
+  {
+    name: "Arnaud Dubois",
+    role: "Chef de Projet Infrastructure IT",
+    location: "Sénégal",
+    rating: 5,
+    text: "Les solutions d'infrastructures Cloud d'AFRI TECHS nous ont permis de migrer nos données en toute sécurité et de renforcer la résilience de notre réseau d'entreprise.",
+    initials: "AD"
+  },
+  {
+    name: "Ousmane Sylla",
+    role: "Responsable Approvisionnement",
+    location: "Mali",
+    rating: 5,
+    text: "AFRI TECHS a grandement fluidifié notre logistique d'importation d'équipements industriels. Un partenaire de confiance pour tout projet transfrontalier en Afrique de l'Ouest.",
+    initials: "OS"
+  },
+  {
+    name: "Fatoumata Camara",
+    role: "Propriétaire d'Exploitation Agricole",
+    location: "Guinée",
+    rating: 5,
+    text: "Leurs solutions de forages résidentiels et agricoles ont apporté de l'eau là où c'était le plus critique. L'installation a été rapide et très propre.",
+    initials: "FC"
+  },
+  {
+    name: "Jean-Pierre Ndiaye",
+    role: "Directeur de Centrale Électrique",
+    location: "Sénégal",
+    rating: 5,
+    text: "La transition énergétique vers des solutions hybrides avec AFRI TECHS nous a permis de réduire nos coûts de fonctionnement de 30%. Excellent accompagnement.",
+    initials: "JN"
+  }
+];
+
+export default function Testimonials() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    loop: true,
+    align: "start"
+  });
+
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev();
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext();
+  }, [emblaApi]);
+
+  const scrollTo = useCallback((index: number) => {
+    if (emblaApi) emblaApi.scrollTo(index);
+  }, [emblaApi]);
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    onSelect();
+    emblaApi.on("select", onSelect);
+  }, [emblaApi, onSelect]);
+
+  return (
+    <section className="w-full py-16 px-6 md:px-16 lg:px-24 bg-gray-50 text-center text-[#171717] relative">
+      <div className="max-w-[1440px] mx-auto">
+        <div className="max-w-[1440px] mx-auto text-center mb-16">
+          <h2 className="text-[28px] lg:text-[34px] font-bold text-[#171717] uppercase tracking-wider relative inline-block pb-4 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand">
+            Témoignages Clients
+          </h2>
+        </div>
+
+        <div className="max-w-[1440px] mx-auto relative">
+          {/* Embla Viewport */}
+          <div className="overflow-hidden" ref={emblaRef}>
+            {/* Embla Container */}
+            <div className="flex -ml-6 select-none">
+              {testimonials.map((t, index) => (
+                /* Embla Slide */
+                <div
+                  key={index}
+                  className="flex-[0_0_100%] pl-6 md:flex-[0_0_50%] lg:flex-[0_0_33.333%] flex flex-col text-left bg-transparent shrink-0"
+                >
+                  <div className="flex flex-col bg-white rounded-lg p-8 border border-gray-300 h-full min-h-[250px]">
+                    <div className="flex items-center gap-4 mb-6">
+                      <div className="w-12 h-12 rounded-full flex items-center justify-center font-bold text-[16px] shrink-0 bg-[#171717] text-brand">
+                        {t.initials}
+                      </div>
+                      <div>
+                        <h3 className="text-[17px] font-bold text-[#171717]">{t.name}</h3>
+                        <p className="text-[13px] text-gray-700">{t.role} — <span className="font-semibold text-gray-900">{t.location}</span></p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-0.5 mb-4">
+                      {Array.from({ length: t.rating }).map((_, i) => (
+                        <svg key={i} className="w-4 h-4 text-brand fill-current" viewBox="0 0 20 20">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                      ))}
+                    </div>
+
+                    <p className="text-[16px] text-gray-900 leading-relaxed italic font-medium flex-1">
+                      " {t.text} "
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Left Arrow Button */}
+          <button
+            onClick={scrollPrev}
+            className="absolute -left-8 top-1/2 -translate-y-1/2 z-20 w-8 h-8 bg-[#1f2937] hover:bg-[#374151] text-white flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer rounded-sm"
+            aria-label="Témoignages précédents"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          {/* Right Arrow Button */}
+          <button
+            onClick={scrollNext}
+            className="absolute -right-8 top-1/2 -translate-y-1/2 z-20 w-8 h-8 bg-[#1f2937] hover:bg-[#374151] text-white flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer rounded-sm"
+            aria-label="Témoignages suivants"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Testimonials Carousel Indicators */}
+        <div className="flex justify-center items-center gap-2.5 pt-8">
+          {testimonials.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => scrollTo(index)}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${selectedIndex === index ? "w-18 bg-btn" : "w-1.5 bg-gray-400 hover:bg-gray-600"
+                }`}
+              aria-label={`Testimonial Slide ${index + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

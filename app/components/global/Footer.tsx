@@ -1,0 +1,180 @@
+import Image from "next/image";
+
+export default function Footer() {
+  return (
+    <footer className="w-full bg-[#171717] text-white pt-20 pb-16 px-6 md:px-16 lg:px-24 relative overflow-hidden">
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-x-8 gap-y-12 relative z-10">
+        {/* Company Info */}
+        <div className="flex flex-col items-start gap-6">
+          <Image
+            src="/logo/logo-white2.png"
+            alt="AFRI TECHS Logo"
+            width={320}
+            height={120}
+            className="object-contain h-[110px] w-auto"
+          />
+          <p className="text-[13px] text-gray-100 leading-relaxed max-w-sm">
+            AFRI TECHS SARLU propose des solutions durables et innovantes pour propulser l'Afrique dans l'agriculture, l'énergie verte et l'industrie.
+          </p>
+          {/* Social Icons */}
+          <div className="flex items-center gap-4 mt-2">
+            <a href="https://www.linkedin.com/company/afri-techs-sarlu" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-brand hover:text-[#171717] transition-all duration-300">
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/afritechs" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-brand hover:text-[#171717] transition-all duration-300">
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        {/* Services Column 1 */}
+        <div className="flex flex-col gap-4">
+          <h3 className="text-[16px] font-bold uppercase tracking-wider text-brand">Nos Services</h3>
+          <ul className="flex flex-col gap-3 text-[13px] text-gray-100">
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/services/machinisme-agricole" className="hover:text-brand transition-colors">Machinisme et Équipements Agricoles</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/services/agro-commodities" className="hover:text-brand transition-colors">Agro-Commodities et Agro-Industrie</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/services/energie-verte" className="hover:text-brand transition-colors">Énergie Verte et Énergie Fossile</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/services/it-telecoms" className="hover:text-brand transition-colors">IT et Télécommunications</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/services/export-import" className="hover:text-brand transition-colors">Exportation et Importation</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/services/lubrifiants-pieces-rechange" className="hover:text-brand transition-colors">Lubrifiants et Pièces de Rechange</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/services/forages" className="hover:text-brand transition-colors">Forages Industriels, Résidentiels et Miniers</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/services/machines-vehicules" className="hover:text-brand transition-colors">Machines, Véhicules et Équipements</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/services/formation-mentorat" className="hover:text-brand transition-colors">Formation et Mentorat</a>
+            </li>
+          </ul>
+        </div>
+
+        {/* Column 3: Featured Products */}
+        <div className="flex flex-col gap-4">
+          <h3 className="text-[16px] font-bold uppercase tracking-wider text-brand">Solutions Phares</h3>
+          <ul className="flex flex-col gap-3 text-[13px] text-gray-100">
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/solutions/tracteurs-powertrac" className="hover:text-brand transition-colors">Tracteurs Powertrac</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/solutions/installations-solaires" className="hover:text-brand transition-colors">Installations Solaires</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/solutions/infrastructures-cloud" className="hover:text-brand transition-colors">Infrastructures Cloud</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/solutions/transit-approvisionnement" className="hover:text-brand transition-colors">Transit & Approvisionnement</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/solutions/huiles-lubrifiants" className="hover:text-brand transition-colors">Huiles & Lubrifiants de Qualité</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/solutions/forages-hydrauliques" className="hover:text-brand transition-colors">Forages Hydrauliques</a>
+            </li>
+          </ul>
+        </div>
+
+        {/* Column 4: Matériel Agricole */}
+        <div className="flex flex-col gap-4">
+          <h3 className="text-[16px] font-bold uppercase tracking-wider text-brand">Matériel Agricole</h3>
+          <ul className="flex flex-col gap-3 text-[13px] text-gray-100">
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/materiel-agricole/euro-50-plus" className="hover:text-brand transition-colors">Euro 50 Plus Powerhouse</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/materiel-agricole/rotavator-fixe" className="hover:text-brand transition-colors">Rotavator Fixe</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/materiel-agricole/herse-disques-mahindra" className="hover:text-brand transition-colors">Herse à Disques Mahindra</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/materiel-agricole/charrue-disques" className="hover:text-brand transition-colors">Charrue à Disques</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/materiel-agricole/epandeur-farm-maxx" className="hover:text-brand transition-colors">Épandeur Farm Maxx</a>
+            </li>
+          </ul>
+        </div>
+
+        {/* Quick Links */}
+        <div className="flex flex-col gap-4">
+          <h3 className="text-[16px] font-bold uppercase tracking-wider text-brand">Navigation</h3>
+          <ul className="flex flex-col gap-3 text-[13px] text-gray-100">
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/a-propos" className="hover:text-brand transition-colors">À Propos de Nous</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/services" className="hover:text-brand transition-colors">Nos Services</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/projets" className="hover:text-brand transition-colors">Nos Projets</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/actualites" className="hover:text-brand transition-colors">Actualités</a>
+            </li>
+            <li className="transform hover:translate-x-1.5 transition-transform duration-300">
+              <a href="/contact" className="hover:text-brand transition-colors">Contactez-nous</a>
+            </li>
+          </ul>
+        </div>
+
+        {/* Contacts */}
+        <div className="flex flex-col gap-4">
+          <h3 className="text-[16px] font-bold uppercase tracking-wider text-brand">Contact</h3>
+          <ul className="flex flex-col gap-4 text-[13px] text-gray-100">
+            <li className="flex items-start gap-3">
+              <svg className="w-5 h-5 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Flat No: 101, Sangare Apartments C. Ratoma, Conakry, Republic Of Guinea</span>
+            </li>
+            <li className="flex items-center gap-3">
+              <svg className="w-5 h-5 text-brand shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <a href="tel:+224660252121" className="hover:text-brand transition-colors">+224 660 252 121</a>
+            </li>
+            <li className="flex items-center gap-3">
+              <svg className="w-5 h-5 text-brand shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <a href="mailto:arunnath@afri-techs.com" className="hover:text-brand transition-colors">arunnath@afri-techs.com</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Absolutely Positioned Gradient Brand Name */}
+      <div className="absolute inset-x-0 bottom-[10%] flex justify-center z-0 pointer-events-none">
+        <h2 className="text-[12vw] lg:text-[16rem] font-black uppercase bg-gradient-to-b from-brand/16 via-brand/8 to-transparent bg-clip-text text-transparent select-none whitespace-nowrap">
+          AFRI TECHS
+        </h2>
+      </div>
+
+      <div className="max-w-[1440px] mx-auto border-t border-white/10 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[12px] text-gray-500 relative z-10">
+        <p>&copy; {new Date().getFullYear()} AFRI TECHS SARLU. Tous droits réservés.</p>
+        <div className="flex gap-6">
+          <a href="/mentions-legales" className="hover:text-brand transition-colors">Mentions Légales</a>
+          <a href="/confidentialite" className="hover:text-brand transition-colors">Confidentialité</a>
+        </div>
+      </div>
+    </footer>
+  );
+}
