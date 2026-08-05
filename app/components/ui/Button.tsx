@@ -15,11 +15,11 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const baseStyles = "transition-all duration-300 font-medium inline-flex items-center justify-center cursor-pointer rounded-sm";
-  
+
   const variantStyles = {
     primary: "bg-btn text-btn-text hover:bg-[#111111]",
-    secondary: "border border-[#171717] text-[#171717] hover:bg-gray-50",
-    white: "bg-white text-[#171717] hover:bg-brand hover:text-white"
+    secondary: "border border-[#0c2847] text-[#0c2847] hover:bg-gray-50",
+    white: "bg-white text-[#0c2847] hover:bg-brand hover:text-white"
   };
 
   const sizeStyles = {

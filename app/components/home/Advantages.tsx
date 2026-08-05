@@ -44,7 +44,7 @@ export default function Advantages() {
   return (
     <section className="w-full py-20 px-6 md:px-16 lg:px-24 bg-gray-50 text-center">
       <div className="max-w-[1440px] mx-auto">
-        <h2 className="text-[28px] lg:text-[34px] font-bold text-[#171717] uppercase tracking-wider relative inline-block pb-4 mb-16 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand">
+        <h2 className="text-[28px] lg:text-[34px] font-bold text-[#0c2847] uppercase tracking-wider relative inline-block pb-4 mb-16 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand">
           Nos Avantages
         </h2>
 
@@ -54,7 +54,7 @@ export default function Advantages() {
               <div className="mb-6 transition-transform duration-300 hover:scale-110 flex items-center justify-center">
                 {adv.icon}
               </div>
-              <h3 className="text-[18px] font-bold text-[#171717] tracking-wider mb-4 uppercase">{adv.title}</h3>
+              <h3 className="text-[18px] font-bold text-[#0c2847] tracking-wider mb-4 uppercase">{adv.title}</h3>
               <p className="text-[14px] text-[#333333] leading-relaxed">{adv.desc}</p>
             </div>
           ))}

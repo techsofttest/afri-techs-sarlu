@@ -29,14 +29,14 @@ export default function News() {
   return (
     <section className="w-full py-16 px-6 md:px-16 lg:px-24 bg-white">
       <div className="max-w-[1440px] mx-auto text-center">
-        <h2 className="text-[28px] lg:text-[34px] font-bold text-[#171717] uppercase tracking-wider relative inline-block pb-4 mb-16 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand">
+        <h2 className="text-[28px] lg:text-[34px] font-bold text-[#0c2847] uppercase tracking-wider relative inline-block pb-4 mb-16 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand">
           Actualités et Développements
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
           {newsItems.map((item, index) => (
             <div key={index} className="flex flex-col group cursor-pointer">
-              <div className="relative h-[260px] w-full mb-5 overflow-hidden rounded-sm">
+              <div className="relative h-[260px] w-full mb-5 overflow-hidden rounded-lg">
                 <Image
                   src={item.img}
                   alt={item.alt}
@@ -48,7 +48,7 @@ export default function News() {
               <span className="text-[12px] text-brand font-semibold uppercase tracking-widest mb-2">
                 {item.date}
               </span>
-              <h3 className="text-[20px] font-semibold leading-snug mb-4 text-[#171717]">
+              <h3 className="text-[20px] font-semibold leading-snug mb-4 text-[#0c2847]">
                 {item.title}
               </h3>
               <div className="mt-auto">

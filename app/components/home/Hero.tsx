@@ -8,22 +8,22 @@ const slides = [
   {
     title: "Machinisme Agricole et Équipements de Précision",
     desc: "Technologie agricole moderne pour l'Afrique : tracteurs, outils de récolte et équipements de précision.",
-    img: "/hero/Agricultural Machinery and Equipment.png",
+    img: "/hero/Agricultural Machinery and Equipment2.png",
   },
   {
     title: "Fourniture de Lubrifiants et Pièces de Rechange",
     desc: "Lubrifiants et pièces de rechange pour garantir la longévité de vos machines.",
-    img: "/hero/Lubricants and Spare Parts Supply.png",
+    img: "/hero/Lubricants and Spare Parts Supply2.png",
   },
   {
     title: "Services de Forage Industriel, Résidentiel et Minier",
     desc: "Forage hydraulique, forages miniers et services d'adduction d'eau.",
-    img: "/hero/Industrial, Residential, and Mining Drilling Services.png",
+    img: "/hero/Industrial, Residential, and Mining Drilling Services2.png",
   },
   {
     title: "Distribution de Machines, Véhicules et Équipements",
     desc: "Fourniture de véhicules commerciaux, engins de TP et machineries industrielles.",
-    img: "/hero/Machinery, Motor Vehicles, and Equipment Distribution.png",
+    img: "/hero/Machinery, Motor Vehicles, and Equipment Distribution2.png",
   },
 ];
 
@@ -48,64 +48,57 @@ export default function Hero() {
 
   return (
     <>
-      <section className="w-full max-w-[1440px] flex flex-col md:flex-row items-stretch md:h-[calc(90vh-80px)] min-h-[500px] relative overflow-hidden">
-        {/* Left Text content: 40% width on md+ */}
-        <div className="md:w-[40%] flex flex-col justify-center items-start text-left z-10 py-16 pl-6 pr-6 md:pl-16 md:pr-12 lg:pl-24 lg:pr-16 transition-all duration-500">
-          <h1 className="text-[38px] lg:text-[46px] leading-[1.1] mb-6 text-[#171717] font-semibold min-h-[130px] lg:min-h-[160px] flex items-center">
+      <section className="w-full relative overflow-hidden md:h-[80vh] min-h-[500px]">
+        {/* Full-width background image carousel */}
+        <div className="absolute inset-0 w-full h-full">
+          <div
+            className="w-full h-full flex transition-transform duration-700 ease-in-out"
+            style={{ transform: `translateX(-${safeSlideIndex * 100}%)` }}
+          >
+            {slides.map((slide, index) => (
+              <div key={index} className="relative w-full h-full shrink-0">
+                <Image
+                  src={slide.img}
+                  alt={slide.title}
+                  fill
+                  className="object-cover object-center"
+                  priority={index === safeSlideIndex}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Left gradient overlay */}
+        <div
+          className="absolute inset-0 z-10 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(to right, rgba(10,15,25,0.88) 0%, rgba(10,15,25,0.72) 20%, rgba(10,15,25,0.18) 70%, transparent 100%)",
+          }}
+        />
+
+        {/* Text content */}
+        <div className="relative z-20 h-full flex flex-col justify-center items-start text-left py-16 pl-6 pr-6 md:pl-16 md:pr-12 lg:pl-24 lg:pr-16 max-w-2xl transition-all duration-500">
+          <h1 className="text-[38px] lg:text-[38px] leading-[1.1] mb-2 text-white font-semibold flex items-center drop-shadow-lg">
             {slides[safeSlideIndex].title}
           </h1>
-          <p className="text-[20px] text-[#171717] mb-8 max-w-md min-h-[80px]">
+          <p className="text-[20px] text-white/85 mb-5 max-w-md drop-shadow">
             {slides[safeSlideIndex].desc}
           </p>
           <div className="flex gap-4">
-            <Button variant="primary" size="md">
+            <Button variant="white" size="md" className="!text-[#0c2847] hover:!text-[#0c2847]">
               Découvrir
             </Button>
-            <Button variant="secondary" size="md">
+            <Button
+              variant="secondary"
+              size="md"
+              className="border-white text-white hover:bg-white hover:text-[#0c2847]"
+            >
               Consulter
             </Button>
           </div>
         </div>
-
-        {/* Right Image content: 60% width on md+ */}
-        <div className="md:w-[60%] w-full relative min-h-[400px] md:min-h-0">
-          {/* Tilted brand green rectangle aligned to bottom left */}
-          <div
-            className="absolute bg-brand z-10 hidden md:block transition-all duration-500"
-            style={{
-              top: 0,
-              left: 0,
-              width: '100%',
-              height: '100%',
-              clipPath: 'polygon(19% 40%, 32% 40%, 16% 100%, 4% 100%)'
-            }}
-          />
-          {/* Slanted Image Container */}
-          <div
-            className="absolute inset-0 w-full h-full transition-all duration-700 ease-in-out overflow-hidden"
-            style={{
-              clipPath: 'polygon(45% 0, 100% 0, 100% 100%, 20% 100%)'
-            }}
-          >
-            <div
-              className="w-full h-full flex transition-transform duration-700 ease-in-out"
-              style={{ transform: `translateX(-${safeSlideIndex * 100}%)` }}
-            >
-              {slides.map((slide, index) => (
-                <div key={index} className="relative w-full h-full shrink-0">
-                  <Image
-                    src={slide.img}
-                    alt={slide.title}
-                    fill
-                    className="object-cover"
-                    priority={index === safeSlideIndex}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
         {/* Left Arrow Button */}
         <button
           onClick={prevSlide}
@@ -126,20 +119,20 @@ export default function Hero() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
           </svg>
         </button>
-      </section>
 
-      {/* Carousel Indicators */}
-      <div className="flex justify-center items-center gap-2.5 pt-8 pb-8">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentSlide(index)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${safeSlideIndex === index ? "w-18 bg-btn" : "w-1.5 bg-gray-400 hover:bg-gray-600"
-              }`}
-            aria-label={`Slide ${index + 1}`}
-          />
-        ))}
-      </div>
+        {/* Carousel Indicators */}
+        <div className="absolute bottom-8 right-6 md:right-16 z-20 flex justify-center items-center gap-2.5">
+          {slides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentSlide(index)}
+              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${safeSlideIndex === index ? "w-18 bg-white" : "w-1.5 bg-white/40 hover:bg-white/80"
+                }`}
+              aria-label={`Slide ${index + 1}`}
+            />
+          ))}
+        </div>
+      </section>
     </>
   );
 }

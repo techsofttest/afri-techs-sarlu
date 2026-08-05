@@ -87,10 +87,10 @@ export default function Testimonials() {
   }, [emblaApi, onSelect]);
 
   return (
-    <section className="w-full py-16 px-6 md:px-16 lg:px-24 bg-gray-50 text-center text-[#171717] relative">
+    <section className="w-full py-16 px-6 md:px-16 lg:px-24 bg-gray-50 text-center text-[#0c2847] relative">
       <div className="max-w-[1440px] mx-auto">
         <div className="max-w-[1440px] mx-auto text-center mb-16">
-          <h2 className="text-[28px] lg:text-[34px] font-bold text-[#171717] uppercase tracking-wider relative inline-block pb-4 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand">
+          <h2 className="text-[28px] lg:text-[34px] font-bold text-[#0c2847] uppercase tracking-wider relative inline-block pb-4 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand">
             Témoignages Clients
           </h2>
         </div>
@@ -108,11 +108,11 @@ export default function Testimonials() {
                 >
                   <div className="flex flex-col bg-white rounded-lg p-8 border border-gray-300 h-full min-h-[250px]">
                     <div className="flex items-center gap-4 mb-6">
-                      <div className="w-12 h-12 rounded-full flex items-center justify-center font-bold text-[16px] shrink-0 bg-[#171717] text-brand">
+                      <div className="w-12 h-12 rounded-full flex items-center justify-center font-bold text-[16px] shrink-0 bg-[#0c2847] text-[#F0F4E3] font-sans">
                         {t.initials}
                       </div>
                       <div>
-                        <h3 className="text-[17px] font-bold text-[#171717]">{t.name}</h3>
+                        <h3 className="text-[17px] font-bold text-[#0c2847]">{t.name}</h3>
                         <p className="text-[13px] text-gray-700">{t.role} — <span className="font-semibold text-gray-900">{t.location}</span></p>
                       </div>
                     </div>

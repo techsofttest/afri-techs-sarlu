@@ -15,23 +15,21 @@ import Footer from "./components/global/Footer";
 import Reveal from "./components/ui/Reveal";
 
 const machineProducts = [
-  { tag: "Machines", title: "Euro 50 Plus Powerhouse", desc: "Tracteur puissant de 50 HP idéal pour les petites et moyennes exploitations.", img: "/products/machines/EURO-50-Plus-Powerhouse-1.jpg" },
-  { tag: "Outillage", title: "Rotavator Fixe", desc: "Fraise rotative robuste pour la préparation et le fraisage du sol.", img: "/products/machines/bahce-tipi-sabit-rotovator-on-1170x500.png" },
-  { tag: "Outillage", title: "Herse à Disques Mahindra", desc: "Herse robuste conçue pour le broyage des mottes et l'ameublissement de la terre.", img: "/products/machines/Mahindra Channel Type Disc Harrow.png" },
-  { tag: "Outillage", title: "Charrue à Disques", desc: "Charrue à double disque conçue pour le labour profond en terrains difficiles.", img: "/products/machines/2-bottom-disc-plough-500x500.webp" },
-  { tag: "Équipement", title: "Épandeur Farm Maxx", desc: "Épandeur centrifuge pour une fertilisation uniforme de vos parcelles.", img: "/products/machines/sp_spreader_farm_maxx__72277.jpg" },
-  { tag: "Machines", title: "Tracteur Powertrac 75 HP", desc: "Tracteur agricole de 75 HP conçu pour les gros travaux à haut rendement.", img: "/products/machines/Tractor-de-75-Hp.png" }
+  { tag: "Machines", title: "Euro 50 Plus Powerhouse", desc: "Tracteur puissant de 50 HP idéal pour les petites et moyennes exploitations.", img: "/products/machines/EURO-50-Plus-Powerhouse-1.jpg", price: "9 800 €" },
+  { tag: "Outillage", title: "Rotavator Fixe", desc: "Fraise rotative robuste pour la préparation et le fraisage du sol.", img: "/products/machines/bahce-tipi-sabit-rotovator-on-1170x500.png", price: "1 450 €" },
+  { tag: "Outillage", title: "Herse à Disques Mahindra", desc: "Herse robuste conçue pour le broyage des mottes et l'ameublissement de la terre.", img: "/products/machines/Mahindra Channel Type Disc Harrow.png", price: "1 990 €" },
+  { tag: "Outillage", title: "Charrue à Disques", desc: "Charrue à double disque conçue pour le labour profond en terrains difficiles.", img: "/products/machines/2-bottom-disc-plough-500x500.webp", price: "1 200 €" },
+  { tag: "Équipement", title: "Épandeur Farm Maxx", desc: "Épandeur centrifuge pour une fertilisation uniforme de vos parcelles.", img: "/products/machines/sp_spreader_farm_maxx__72277.jpg", price: "850 €" },
+  { tag: "Machines", title: "Tracteur Powertrac 75 HP", desc: "Tracteur agricole de 75 HP conçu pour les gros travaux à haut rendement.", img: "/products/machines/Tractor-de-75-Hp.png", price: "16 990 €" }
 ];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 w-full bg-white text-[#171717]">
+    <div className="flex flex-col flex-1 w-full bg-white text-[#0c2847]">
       <Header />
 
       <main className="flex flex-1 w-full flex-col items-center">
         <Hero />
-
-        <CompanyIntroduction />
 
         <Reveal className="w-full">
           <ExploreSectors />
@@ -62,6 +60,8 @@ export default function Home() {
         <Reveal className="w-full">
           <FeaturedProjects />
         </Reveal>
+
+        <CompanyIntroduction />
 
         <Reveal className="w-full">
           <News />

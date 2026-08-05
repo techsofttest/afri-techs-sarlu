@@ -4,12 +4,14 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Button from "../ui/Button";
+import Card from "../ui/Card";
 
 export interface ProductItem {
   tag: string;
   title: string;
   desc: string;
   img: string;
+  price?: string;
 }
 
 interface FeaturedSolutionsProps {
@@ -18,12 +20,12 @@ interface FeaturedSolutionsProps {
 }
 
 const defaultProducts: ProductItem[] = [
-  { tag: "Agriculture", title: "Tracteurs Powertrac", desc: "Tracteurs robustes conçus pour maximiser les rendements et résister aux conditions exigeantes.", img: "/products/tracteurs_powertrac.png" },
-  { tag: "Énergie", title: "Installations Solaires", desc: "Systèmes solaires complets de haute performance pour besoins résidentiels et industriels.", img: "/products/Installations Solaires.jpg" },
-  { tag: "IT & Réseaux", title: "Infrastructures Cloud", desc: "Intégration cloud hybride sécurisée et cybersécurité avancée pour entreprises.", img: "/products/Cloud Infrastructures.jpg" },
-  { tag: "Logistique", title: "Transit & Approvisionnement", desc: "Services complets d'importation, d'exportation et de gestion de chaîne logistique africaine.", img: "/products/Transit & Supply.jpg" },
-  { tag: "Lubrifiants", title: "Huiles de Qualité", desc: "Gamme de lubrifiants industriels certifiés pour garantir la longévité de vos moteurs.", img: "/products/Quality Oils.jpg" },
-  { tag: "Forage", title: "Forages Hydrauliques", desc: "Forages de précision pour l'alimentation en eau potable et l'irrigation agricole.", img: "/products/Precision drilling for drinking water supply and agricultural irrigation..jpg" }
+  { tag: "Agriculture", title: "Tracteurs Powertrac", desc: "Tracteurs robustes conçus pour maximiser les rendements et résister aux conditions exigeantes.", img: "/products/tracteurs_powertrac.png", price: "12 500 €" },
+  { tag: "Énergie", title: "Installations Solaires", desc: "Systèmes solaires complets de haute performance pour besoins résidentiels et industriels.", img: "/products/Installations Solaires.jpg", price: "2 990 €" },
+  { tag: "IT & Réseaux", title: "Infrastructures Cloud", desc: "Intégration cloud hybride sécurisée et cybersécurité avancée pour entreprises.", img: "/products/Cloud Infrastructures.jpg", price: "450 € / mois" },
+  { tag: "Logistique", title: "Transit & Approvisionnement", desc: "Services complets d'importation, d'exportation et de gestion de chaîne logistique africaine.", img: "/products/Transit & Supply.jpg", price: "Sur Devis" },
+  { tag: "Lubrifiants", title: "Huiles de Qualité", desc: "Gamme de lubrifiants industriels certifiés pour garantir la longévité de vos moteurs.", img: "/products/Quality Oils.jpg", price: "45 €" },
+  { tag: "Forage", title: "Forages Hydrauliques", desc: "Forages de précision pour l'alimentation en eau potable et l'irrigation agricole.", img: "/products/Precision drilling for drinking water supply and agricultural irrigation..jpg", price: "3 800 €" }
 ];
 
 export default function FeaturedSolutions({
@@ -63,7 +65,7 @@ export default function FeaturedSolutions({
   return (
     <section className="w-full py-16 px-6 md:px-16 lg:px-24 bg-white relative">
       <div className="max-w-[1440px] mx-auto text-center mb-16">
-        <h2 className="text-[28px] lg:text-[34px] font-bold text-[#171717] uppercase tracking-wider relative inline-block pb-4 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand">
+        <h2 className="text-[28px] lg:text-[34px] font-bold text-[#0c2847] uppercase tracking-wider relative inline-block pb-4 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand">
           {title}
         </h2>
       </div>
@@ -77,26 +79,15 @@ export default function FeaturedSolutions({
               /* Embla Slide */
               <div
                 key={index}
-                className="flex-[0_0_100%] pl-6 sm:flex-[0_0_50%] lg:flex-[0_0_25%] flex flex-col text-left bg-transparent shrink-0"
+                className="flex-[0_0_100%] pl-6 sm:flex-[0_0_50%] md:flex-[0_0_33.333%] lg:flex-[0_0_25%] xl:flex-[0_0_20%] flex flex-col text-left bg-transparent shrink-0"
               >
-                <div className="relative h-[220px] w-full rounded-lg overflow-hidden bg-gray-100">
-                  <Image
-                    src={item.img.startsWith('/') ? item.img : `${item.img}?auto=format&fit=crop&w=600&q=80`}
-                    alt={item.title}
-                    fill
-                    className="object-cover pointer-events-none"
-                  />
-                </div>
-                <div className="pt-4 flex flex-col flex-1 items-start">
-                  <span className="bg-brand/70 text-[#171717] text-[12px] uppercase tracking-wider px-2.5 py-0.5 rounded-full font-semibold mb-3 self-start">
-                    {item.tag}
-                  </span>
-                  <h3 className="text-[22px] font-semibold mb-3 leading-snug line-clamp-2">{item.title}</h3>
-                  <p className="text-[15px] text-[#4a4a4a] mb-6 flex-1 line-clamp-3 min-h-[68px]">{item.desc}</p>
-                  <Button variant="primary" size="sm" className="w-auto px-5 py-2">
-                    Demander un Devis
-                  </Button>
-                </div>
+                <Card
+                  tag={item.tag}
+                  title={item.title}
+                  desc={item.desc}
+                  img={item.img}
+                  price={item.price}
+                />
               </div>
             ))}
           </div>

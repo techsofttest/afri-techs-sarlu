@@ -3,7 +3,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0c2847;
   --brand-primary: #93AB3D;
   --button-bg: #0c2847;
   --button-text: #ffffff;
@@ -26,18 +26,26 @@ body {
   font-family: "Libertinus Math", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
-p, span, a, button, input, textarea, select {
+p,
+span,
+a,
+button,
+input,
+textarea,
+select {
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 .product-track {
   transform: translateX(calc(-1 * var(--slide-index) * 100%));
 }
+
 @media (min-width: 640px) {
   .product-track {
     transform: translateX(calc(-1 * var(--slide-index) * (50% + 12px)));
   }
 }
+
 @media (min-width: 1024px) {
   .product-track {
     transform: translateX(calc(-1 * var(--slide-index) * (25% + 18px)));
