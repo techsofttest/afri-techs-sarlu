@@ -7,11 +7,14 @@ import Button from "../ui/Button";
 import Card from "../ui/Card";
 
 export interface ProductItem {
+  id: string;
   tag: string;
   title: string;
   desc: string;
   img: string;
   price?: string;
+  priceValue?: number;
+  inStock?: boolean;
 }
 
 interface FeaturedSolutionsProps {
@@ -20,12 +23,12 @@ interface FeaturedSolutionsProps {
 }
 
 const defaultProducts: ProductItem[] = [
-  { tag: "Agriculture", title: "Tracteurs Powertrac", desc: "Tracteurs robustes conçus pour maximiser les rendements et résister aux conditions exigeantes.", img: "/products/tracteurs_powertrac.png", price: "12 500 €" },
-  { tag: "Énergie", title: "Installations Solaires", desc: "Systèmes solaires complets de haute performance pour besoins résidentiels et industriels.", img: "/products/Installations Solaires.jpg", price: "2 990 €" },
-  { tag: "IT & Réseaux", title: "Infrastructures Cloud", desc: "Intégration cloud hybride sécurisée et cybersécurité avancée pour entreprises.", img: "/products/Cloud Infrastructures.jpg", price: "450 € / mois" },
-  { tag: "Logistique", title: "Transit & Approvisionnement", desc: "Services complets d'importation, d'exportation et de gestion de chaîne logistique africaine.", img: "/products/Transit & Supply.jpg", price: "Sur Devis" },
-  { tag: "Lubrifiants", title: "Huiles de Qualité", desc: "Gamme de lubrifiants industriels certifiés pour garantir la longévité de vos moteurs.", img: "/products/Quality Oils.jpg", price: "45 €" },
-  { tag: "Forage", title: "Forages Hydrauliques", desc: "Forages de précision pour l'alimentation en eau potable et l'irrigation agricole.", img: "/products/Precision drilling for drinking water supply and agricultural irrigation..jpg", price: "3 800 €" }
+  { id: "agri-6", tag: "Agriculture", title: "Tracteurs Powertrac", desc: "Tracteurs robustes conçus pour maximiser les rendements et résister aux conditions exigeantes.", img: "/products/tracteurs_powertrac.png", price: "12 500 €", priceValue: 12500, inStock: true },
+  { id: "solar-1", tag: "Énergie", title: "Installations Solaires", desc: "Systèmes solaires complets de haute performance pour besoins résidentiels et industriels.", img: "/products/Installations Solaires.jpg", price: "2 990 €", priceValue: 2990, inStock: true },
+  { id: "it-1", tag: "IT & Réseaux", title: "Infrastructures Cloud", desc: "Intégration cloud hybride sécurisée et cybersécurité avancée pour entreprises.", img: "/products/Cloud Infrastructures.jpg", price: "450 €", priceValue: 450, inStock: true },
+  { id: "trade-1", tag: "Logistique", title: "Transit & Approvisionnement", desc: "Services complets d'importation, d'exportation et de gestion de chaîne logistique africaine.", img: "/products/Transit & Supply.jpg", price: "Sur Devis", priceValue: 0, inStock: false },
+  { id: "lubricants-1", tag: "Lubrifiants", title: "Huiles de Qualité", desc: "Gamme de lubrifiants industriels certifiés pour garantir la longévité de vos moteurs.", img: "/products/Quality Oils.jpg", price: "45 €", priceValue: 45, inStock: true },
+  { id: "drills-1", tag: "Forage", title: "Forages Hydrauliques", desc: "Forages de précision pour l'alimentation en eau potable et l'irrigation agricole.", img: "/products/Precision drilling for drinking water supply and agricultural irrigation..jpg", price: "3 800 €", priceValue: 3800, inStock: true }
 ];
 
 export default function FeaturedSolutions({
@@ -87,6 +90,21 @@ export default function FeaturedSolutions({
                   desc={item.desc}
                   img={item.img}
                   price={item.price}
+                  buttonText="Faire une demande"
+                  onCardClick={() => window.location.href = `/products/${item.id}`}
+                  onButtonClick={() => {
+                    const event = new CustomEvent("open-request-modal", {
+                      detail: {
+                        id: item.id,
+                        title: item.title,
+                        img: item.img,
+                        price: item.price || "0 €",
+                        priceValue: item.priceValue || 0,
+                        categoryName: item.tag
+                      }
+                    });
+                    window.dispatchEvent(event);
+                  }}
                 />
               </div>
             ))}

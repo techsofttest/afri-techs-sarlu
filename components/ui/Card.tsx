@@ -11,6 +11,7 @@ interface CardProps {
   variant?: "standard" | "overlay";
   buttonText?: string;
   onButtonClick?: () => void;
+  onCardClick?: () => void;
   className?: string;
 }
 
@@ -24,12 +25,13 @@ export default function Card({
   variant = "standard",
   buttonText = "Make an Enquiry",
   onButtonClick,
+  onCardClick,
   className = ""
 }: CardProps) {
   if (variant === "overlay") {
     return (
       <div
-        onClick={onButtonClick}
+        onClick={onCardClick || onButtonClick}
         className={`relative h-[330px] w-full border border-gray-300 rounded-lg overflow-hidden group cursor-pointer flex flex-col justify-end text-white ${className}`}
       >
         {/* Image Background with Zoom */}
@@ -66,7 +68,15 @@ export default function Card({
 
           {/* Secondary button that fades in as the content lifts */}
           <div className="mt-4 pt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-75">
-            <Button variant="white" size="sm" className="w-auto px-5 py-2" onClick={onButtonClick}>
+            <Button
+              variant="white"
+              size="sm"
+              className="w-auto px-5 py-2"
+              onClick={(e) => {
+                e.stopPropagation();
+                if (onButtonClick) onButtonClick();
+              }}
+            >
               {buttonText === "Make an Enquiry" ? "Lire plus →" : buttonText}
             </Button>
           </div>
@@ -78,7 +88,7 @@ export default function Card({
   // Standard variant
   return (
     <div
-      onClick={onButtonClick}
+      onClick={onCardClick}
       className={`flex flex-col text-left bg-transparent w-full group relative overflow-hidden h-[330px] transition-all duration-300 cursor-pointer ${className}`}
     >
       <div className="relative h-[180px] w-full rounded-lg overflow-hidden bg-gray-100 shrink-0 transition-all duration-300 group-hover:h-[135px]">
@@ -113,7 +123,15 @@ export default function Card({
           )}
 
           <div className="w-full h-0 opacity-0 group-hover:h-9 group-hover:opacity-100 transition-all duration-300 overflow-hidden mt-1.5 mb-1 shrink-0">
-            <Button variant="primary" size="sm" className="w-full py-1.5 text-[12px]" onClick={onButtonClick}>
+            <Button
+              variant="primary"
+              size="sm"
+              className="w-full py-1.5 text-[12px]"
+              onClick={(e) => {
+                e.stopPropagation();
+                if (onButtonClick) onButtonClick();
+              }}
+            >
               {buttonText}
             </Button>
           </div>

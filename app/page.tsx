@@ -1,26 +1,25 @@
-"use client";
 
-import Header from "./components/global/Header";
-import Hero from "./components/home/Hero";
-import CompanyIntroduction from "./components/home/CompanyIntroduction";
-import ExploreSectors from "./components/home/ExploreSectors";
-import Banner from "./components/ui/Banner";
-import FeaturedSolutions from "./components/home/FeaturedSolutions";
-import News from "./components/home/News";
-import FeaturedProjects from "./components/home/FeaturedProjects";
-import Advantages from "./components/home/Advantages";
-import Testimonials from "./components/home/Testimonials";
-import CTA from "./components/home/CTA";
-import Footer from "./components/global/Footer";
-import Reveal from "./components/ui/Reveal";
+import Header from "@/components/global/Header";
+import Hero from "@/components/home/Hero";
+import CompanyIntroduction from "@/components/home/CompanyIntroduction";
+import ExploreSectors from "@/components/home/ExploreSectors";
+import Banner from "@/components/ui/Banner";
+import FeaturedSolutions from "@/components/home/FeaturedSolutions";
+import News from "@/components/home/News";
+import FeaturedProjects from "@/components/home/FeaturedProjects";
+import Advantages from "@/components/home/Advantages";
+import Testimonials from "@/components/home/Testimonials";
+import CTA from "@/components/home/CTA";
+import Footer from "@/components/global/Footer";
+import Reveal from "@/components/ui/Reveal";
 
 const machineProducts = [
-  { tag: "Machines", title: "Euro 50 Plus Powerhouse", desc: "Tracteur puissant de 50 HP idéal pour les petites et moyennes exploitations.", img: "/products/machines/EURO-50-Plus-Powerhouse-1.jpg", price: "9 800 €" },
-  { tag: "Outillage", title: "Rotavator Fixe", desc: "Fraise rotative robuste pour la préparation et le fraisage du sol.", img: "/products/machines/bahce-tipi-sabit-rotovator-on-1170x500.png", price: "1 450 €" },
-  { tag: "Outillage", title: "Herse à Disques Mahindra", desc: "Herse robuste conçue pour le broyage des mottes et l'ameublissement de la terre.", img: "/products/machines/Mahindra Channel Type Disc Harrow.png", price: "1 990 €" },
-  { tag: "Outillage", title: "Charrue à Disques", desc: "Charrue à double disque conçue pour le labour profond en terrains difficiles.", img: "/products/machines/2-bottom-disc-plough-500x500.webp", price: "1 200 €" },
-  { tag: "Équipement", title: "Épandeur Farm Maxx", desc: "Épandeur centrifuge pour une fertilisation uniforme de vos parcelles.", img: "/products/machines/sp_spreader_farm_maxx__72277.jpg", price: "850 €" },
-  { tag: "Machines", title: "Tracteur Powertrac 75 HP", desc: "Tracteur agricole de 75 HP conçu pour les gros travaux à haut rendement.", img: "/products/machines/Tractor-de-75-Hp.png", price: "16 990 €" }
+  { id: "machine-1", tag: "Machines", title: "Euro 50 Plus Powerhouse", desc: "Tracteur puissant de 50 HP idéal pour les petites et moyennes exploitations.", img: "/products/machines/EURO-50-Plus-Powerhouse-1.jpg", price: "9 800 €" },
+  { id: "machine-2", tag: "Outillage", title: "Rotavator Fixe", desc: "Fraise rotative robuste pour la préparation et le fraisage du sol.", img: "/products/machines/bahce-tipi-sabit-rotovator-on-1170x500.png", price: "1 450 €" },
+  { id: "machine-3", tag: "Outillage", title: "Herse à Disques Mahindra", desc: "Herse robuste conçue pour le broyage des mottes et l'ameublissement de la terre.", img: "/products/machines/Mahindra Channel Type Disc Harrow.png", price: "1 990 €" },
+  { id: "machine-4", tag: "Outillage", title: "Charrue à Disques", desc: "Charrue à double disque conçue pour le labour profond en terrains difficiles.", img: "/products/machines/2-bottom-disc-plough-500x500.webp", price: "1 200 €" },
+  { id: "machine-5", tag: "Équipement", title: "Épandeur Farm Maxx", desc: "Épandeur centrifuge pour une fertilisation uniforme de vos parcelles.", img: "/products/machines/sp_spreader_farm_maxx__72277.jpg", price: "850 €" },
+  { id: "machine-6", tag: "Machines", title: "Tracteur Powertrac 75 HP", desc: "Tracteur agricole de 75 HP conçu pour les gros travaux à haut rendement.", img: "/products/machines/Tractor-de-75-Hp.png", price: "16 990 €" }
 ];
 
 export default function Home() {
