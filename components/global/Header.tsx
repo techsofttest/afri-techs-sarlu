@@ -214,7 +214,7 @@ export default function Header({ forceSolidBg = false }: HeaderProps = {}) {
       {/* Main Row */}
       <div className="w-full max-w-[1440px] mx-auto flex items-center justify-between px-4 md:px-8 lg:px-12 py-4 gap-6 relative">
         {/* Logo */}
-        <div className="flex items-center shrink-0">
+        <Link href="/" className="flex items-center shrink-0">
           <Image
             src={showTransparent ? "/logo/logo-white2.png" : "/logo/logo.png"}
             alt="AFRI TECHS Logo"
@@ -223,7 +223,7 @@ export default function Header({ forceSolidBg = false }: HeaderProps = {}) {
             className="object-contain h-[65px] w-auto"
             priority
           />
-        </div>
+        </Link>
 
         {/* Navigation Links */}
         <nav className={`hidden lg:flex gap-8 font-medium items-center text-[14px] shrink-0 transition-colors duration-300 ${showTransparent ? "text-white" : "text-[#0c2847]"}`}>
