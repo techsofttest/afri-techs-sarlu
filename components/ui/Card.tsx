@@ -32,7 +32,7 @@ export default function Card({
     return (
       <div
         onClick={onCardClick || onButtonClick}
-        className={`relative h-[330px] w-full border border-gray-300 rounded-lg overflow-hidden group cursor-pointer flex flex-col justify-end text-white ${className}`}
+        className={`relative aspect-[3/4] h-auto w-full border border-gray-300 rounded-lg overflow-hidden group cursor-pointer flex flex-col justify-end text-white ${className}`}
       >
         {/* Image Background with Zoom */}
         <Image
@@ -47,14 +47,14 @@ export default function Card({
         <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent z-10" />
 
         {/* Tag Overlay */}
-        <span className="absolute top-3 left-3 bg-[#F0F4E3] text-[#0c2847] text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-[2px] font-bold z-20">
+        <span className="absolute top-3 left-3 bg-[#F0F4E3] text-[#0c2847] text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-[2px] font-bold z-20">
           {tag}
         </span>
 
         {/* Text Details Overlay with Lift Transition */}
         <div className="p-6 relative z-20 transition-transform duration-300 ease-out transform translate-y-12 group-hover:translate-y-0">
           {location && (
-            <span className="text-[12px] text-gray-300 font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <span className="text-[11px] text-gray-300 font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <svg className="w-3.5 h-3.5 text-brand shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -62,7 +62,7 @@ export default function Card({
               {location}
             </span>
           )}
-          <h3 className="text-[20px] font-bold text-white mb-2 leading-snug">
+          <h3 className="text-[18px] font-semibold text-white mb-2 leading-snug">
             {title}
           </h3>
 
@@ -74,7 +74,11 @@ export default function Card({
               className="w-auto px-5 py-2"
               onClick={(e) => {
                 e.stopPropagation();
-                if (onButtonClick) onButtonClick();
+                if (onButtonClick) {
+                  onButtonClick();
+                } else if (onCardClick) {
+                  onCardClick();
+                }
               }}
             >
               {buttonText === "Make an Enquiry" ? "Lire plus →" : buttonText}
@@ -129,7 +133,11 @@ export default function Card({
               className="w-full py-1.5 text-[12px]"
               onClick={(e) => {
                 e.stopPropagation();
-                if (onButtonClick) onButtonClick();
+                if (onButtonClick) {
+                  onButtonClick();
+                } else if (onCardClick) {
+                  onCardClick();
+                }
               }}
             >
               {buttonText}

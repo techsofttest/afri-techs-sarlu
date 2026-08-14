@@ -256,9 +256,9 @@ export default function Header({ forceSolidBg = false }: HeaderProps = {}) {
             />
           </div>
 
-          <a href="#projets" className="hover:text-brand transition-colors">Projets</a>
-          <a href="#a-propos" className="hover:text-brand transition-colors">À Propos</a>
-          <a href="#a-propos" className="hover:text-brand transition-colors">Contactez-nous</a>
+          <Link href="/projets" className="hover:text-brand transition-colors">Projets</Link>
+          <a href="/about" className="hover:text-brand transition-colors">À Propos</a>
+          <a href="/contact" className="hover:text-brand transition-colors">Contactez-nous</a>
         </nav>
 
         {/* Search bar in the middle with reduced width */}
@@ -310,20 +310,36 @@ export default function Header({ forceSolidBg = false }: HeaderProps = {}) {
                       Mon Compte
                     </div>
                     <Link
-                      href="/profile"
-                      className="w-full text-left text-gray-900 hover:text-brand text-[13px] font-semibold py-1.5 transition-colors block border-b border-gray-100 pb-2"
+                      href="/profile?tab=profil"
+                      className="w-full text-left text-gray-900 hover:text-brand text-[13px] font-semibold py-1 transition-colors block border-b border-gray-100 pb-1.5"
                     >
-                      Mon Profil / Devis
+                      Mon Profil
+                    </Link>
+                    <Link
+                      href="/profile?tab=adresse"
+                      className="w-full text-left text-gray-900 hover:text-brand text-[13px] font-semibold py-1 transition-colors block border-b border-gray-100 pb-1.5"
+                    >
+                      Adresse de livraison
+                    </Link>
+                    <Link
+                      href="/profile?tab=devis"
+                      className="w-full text-left text-gray-900 hover:text-brand text-[13px] font-semibold py-1 transition-colors block border-b border-gray-100 pb-2"
+                    >
+                      Demandes de devis
                     </Link>
                     <button
                       onClick={() => {
                         localStorage.removeItem("afri_techs_user");
                         setUser(null);
                         router.push("/");
+                        window.dispatchEvent(new Event("user-updated"));
                       }}
-                      className="w-full bg-red-600 hover:bg-red-700 text-white text-[13px] font-bold py-2.5 rounded text-center transition-colors block"
+                      className="w-full bg-red-600 hover:bg-red-700 text-white text-[13px] font-bold py-2.5 rounded text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
                     >
-                      Se déconnecter
+                      <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                      </svg>
+                      <span>Se déconnecter</span>
                     </button>
                   </>
                 ) : (

@@ -126,7 +126,7 @@ export default function Footer() {
               <a href="/projets" className="hover:text-brand transition-colors">Nos Projets</a>
             </li>
             <li className="transform hover:translate-x-1.5 transition-transform duration-300">
-              <a href="/actualites" className="hover:text-brand transition-colors">Actualités</a>
+              <a href="/blogs" className="hover:text-brand transition-colors">Actualités</a>
             </li>
             <li className="transform hover:translate-x-1.5 transition-transform duration-300">
               <a href="/contact" className="hover:text-brand transition-colors">Contactez-nous</a>
