@@ -14,12 +14,6 @@ export default function ProductSpecsTable({
   desc,
   techSpecs
 }: ProductSpecsTableProps) {
-  // Group specifications into pairs of two for the 4-column layout
-  const groupedSpecs = [];
-  for (let i = 0; i < techSpecs.length; i += 2) {
-    groupedSpecs.push([techSpecs[i], techSpecs[i + 1] || null]);
-  }
-
   return (
     <>
       {/* Description */}
@@ -37,38 +31,21 @@ export default function ProductSpecsTable({
         <h2 className="text-[24px] font-bold text-[#0c2847] uppercase tracking-wider mb-6 pb-2 border-b border-gray-100 font-sans">
           Spécifications Techniques
         </h2>
-        <div className="border border-gray-200 rounded-lg overflow-hidden bg-white text-[15px]  font-sans">
-          <table className="w-full border-collapse">
-            <tbody>
-              {groupedSpecs.map((pair, idx) => (
-                <tr key={idx} className="border-b border-gray-200 last:border-b-0">
-                  {/* Left Spec Label & Value */}
-                  <td className="w-[20%] p-4 text-[#0c2847] bg-[#f8f9fa] border-r border-gray-200 font-semibold">
-                    {pair[0].label}
-                  </td>
-                  <td className="w-[30%] p-4 text-[#0c2847] border-r border-gray-200 font-bold">
-                    {pair[0].value}
-                  </td>
-                  {/* Right Spec Label & Value */}
-                  {pair[1] ? (
-                    <>
-                      <td className="w-[20%] p-4 text-[#0c2847] bg-[#f8f9fa] border-r border-gray-200 font-semibold">
-                        {pair[1].label}
-                      </td>
-                      <td className="w-[30%] p-4 text-[#0c2847] font-bold">
-                        {pair[1].value}
-                      </td>
-                    </>
-                  ) : (
-                    <>
-                      <td className="w-[20%] p-4 bg-[#f8f9fa] border-r border-gray-200"></td>
-                      <td className="w-[30%] p-4"></td>
-                    </>
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="border border-gray-200 rounded-lg overflow-hidden bg-white text-[15px] font-sans">
+          {/* Responsive Grid Layout */}
+          <div className="grid grid-cols-1 md:grid-cols-2">
+            {techSpecs.map((spec, idx) => (
+              <div
+                key={idx}
+                className="grid grid-cols-[40%_60%] border-b border-gray-200 md:[&:nth-child(odd)]:border-r"
+              >
+                <div className="p-4 text-[#0c2847] bg-[#f8f9fa] border-r border-gray-200 font-semibold">
+                  {spec.label}
+                </div>
+                <div className="p-4 text-[#0c2847] font-bold">{spec.value}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </>

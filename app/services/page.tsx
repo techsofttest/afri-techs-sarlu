@@ -20,7 +20,7 @@ export default function ServicesPage() {
 
       {/* Services Grid Section */}
       <main className="flex-1 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 py-16">
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 md:gap-x-8 gap-y-8 md:gap-y-12">
           {servicesData.map((service) => (
             <ServiceCard
               key={service.slug}
@@ -37,4 +37,3 @@ export default function ServicesPage() {
     </div>
   );
 }
-

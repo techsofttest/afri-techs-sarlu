@@ -55,24 +55,24 @@ export default function ProductDetailsInfo({
         <h4 className="text-[12px] font-bold text-[#0c2847] uppercase tracking-wider mb-3 font-sans">
           Grille Tarifaire (Hors Taxes)
         </h4>
-        <div className="grid grid-cols-3 gap-6 text-left">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-6 text-left">
           <div className="py-1">
-            <span className="block text-[22px] font-bold text-[#0c2847]">
+            <span className="block text-[18px] sm:text-[22px] font-bold text-[#0c2847]">
               <span translate="no" className="notranslate">{tier1Price.toLocaleString("fr-FR")}</span> €
             </span>
-            <span className="text-[12px] text-[#0c2847] font-semibold">1-4 unités</span>
+            <span className="text-[11px] sm:text-[12px] text-[#0c2847] font-semibold">1-4 unités</span>
           </div>
           <div className="py-1">
-            <span className="block text-[22px] font-bold text-[#0c2847]">
+            <span className="block text-[18px] sm:text-[22px] font-bold text-[#0c2847]">
               <span translate="no" className="notranslate">{tier2Price.toLocaleString("fr-FR")}</span> €
             </span>
-            <span className="text-[12px] text-[#0c2847] font-semibold">5-9 unités</span>
+            <span className="text-[11px] sm:text-[12px] text-[#0c2847] font-semibold">5-9 unités</span>
           </div>
           <div className="py-1">
-            <span className="block text-[22px] font-bold text-[#0c2847]">
+            <span className="block text-[18px] sm:text-[22px] font-bold text-[#0c2847]">
               <span translate="no" className="notranslate">{tier3Price.toLocaleString("fr-FR")}</span> €
             </span>
-            <span className="text-[12px] text-[#0c2847] font-semibold">≥ 10 unités</span>
+            <span className="text-[11px] sm:text-[12px] text-[#0c2847] font-semibold">≥ 10 unités</span>
           </div>
         </div>
       </div>
@@ -104,7 +104,7 @@ export default function ProductDetailsInfo({
         <h4 className="text-[12px] font-bold text-[#0c2847] uppercase tracking-wider mb-2 font-sans">
           Caractéristiques Clés
         </h4>
-        <div className="border border-[#0c2847]/40 rounded-lg p-3.5 grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div className="border border-[#0c2847]/40 rounded-lg p-3.5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
           {attributes.map((attr, idx) => (
             <div
               key={idx}

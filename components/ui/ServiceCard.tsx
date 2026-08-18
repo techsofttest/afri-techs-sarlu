@@ -33,7 +33,7 @@ export default function ServiceCard({
 
       {/* Text content */}
       <div className="pt-3 flex flex-col flex-1 items-start w-full">
-        <h4 className="text-[20px] font-bold mb-1 leading-snug line-clamp-1 font-sans text-[#0c2847] group-hover:text-brand transition-colors">
+        <h4 className="text-[20px] font-bold mb-1 leading-snug line-clamp-2 font-sans text-[#0c2847] group-hover:text-brand transition-colors">
           {title}
         </h4>
         <p className="text-[15px] text-[#3a3a3a] mb-2 line-clamp-2 min-h-[46px]">

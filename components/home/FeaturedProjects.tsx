@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import Button from "../ui/Button";
 import Card from "../ui/Card";
 
 const projects = [
@@ -76,12 +75,12 @@ export default function FeaturedProjects() {
   }, [emblaApi, onSelect]);
 
   return (
-    <section id="projets" className="w-full py-16 px-6 md:px-16 lg:px-24 bg-white text-[#0c2847]">
+    <section id="projets" className="w-full py-12 md:py-16 px-4 md:px-16 lg:px-24 bg-white text-[#0c2847]">
       <div className="max-w-[1440px] mx-auto text-center">
 
         {/* Unified Section Header */}
-        <div className="max-w-[1440px] mx-auto text-center mb-16">
-          <h2 className="text-[28px] lg:text-[34px] font-bold text-[#0c2847] uppercase tracking-wider relative inline-block pb-4 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-20 after:h-1 after:bg-brand">
+        <div className="max-w-[1440px] mx-auto text-center mb-8 md:mb-16">
+          <h2 className="text-[22px] sm:text-[28px] lg:text-[34px] font-bold text-[#0c2847] uppercase tracking-wider relative inline-block pb-3 md:pb-4 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-16 md:after:w-20 after:h-1 after:bg-brand">
             Projets Phares
           </h2>
         </div>
@@ -95,7 +94,7 @@ export default function FeaturedProjects() {
                 /* Embla Slide */
                 <div
                   key={index}
-                  className="flex-[0_0_100%] pl-6 sm:flex-[0_0_50%] md:flex-[0_0_33.333%] lg:flex-[0_0_25%] flex flex-col text-left bg-transparent shrink-0"
+                  className="flex-[0_0_50%] pl-6 md:flex-[0_0_33.333%] lg:flex-[0_0_25%] flex flex-col text-left bg-transparent shrink-0"
                 >
                   <Card
                     variant="overlay"
@@ -114,20 +113,20 @@ export default function FeaturedProjects() {
           {/* Left Arrow Button */}
           <button
             onClick={scrollPrev}
-            className="absolute -left-8 top-1/2 -translate-y-1/2 z-20 w-8 h-8 bg-[#1f2937] hover:bg-[#374151] text-white flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer rounded-sm"
+            className="hidden md:flex absolute -left-8 top-1/2 -translate-y-1/2 z-20 w-8 h-8 bg-[#1f2937] hover:bg-[#374151] text-white items-center justify-center shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer rounded-sm"
             aria-label="Projets précédents"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
             </svg>
           </button>
           {/* Right Arrow Button */}
           <button
             onClick={scrollNext}
-            className="absolute -right-8 top-1/2 -translate-y-1/2 z-20 w-8 h-8 bg-[#1f2937] hover:bg-[#374151] text-white flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer rounded-sm"
+            className="hidden md:flex absolute -right-8 top-1/2 -translate-y-1/2 z-20 w-8 h-8 bg-[#1f2937] hover:bg-[#374151] text-white items-center justify-center shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer rounded-sm"
             aria-label="Projets suivants"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
             </svg>
           </button>

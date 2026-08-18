@@ -32,7 +32,7 @@ export default function ProjectFilters({
       {/* Left Navigation Arrow */}
       <button
         onClick={handleScrollLeft}
-        className="w-10 h-10 bg-white hover:bg-gray-100 text-[#0c2847] border border-gray-200 flex items-center justify-center rounded-full transition-all shrink-0 cursor-pointer shadow-sm hover:scale-105"
+        className="hidden md:flex w-10 h-10 bg-white hover:bg-gray-100 text-[#0c2847] border border-gray-200 items-center justify-center rounded-full transition-all shrink-0 cursor-pointer shadow-sm hover:scale-105"
         aria-label="Faire défiler à gauche"
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
@@ -49,18 +49,18 @@ export default function ProjectFilters({
           msOverflowStyle: "none"
         }}
       >
-        <style dangerouslySetInnerHTML={{__html: `
+        <style dangerouslySetInnerHTML={{
+          __html: `
           div::-webkit-scrollbar {
             display: none;
           }
         `}} />
         <button
           onClick={() => onSelectCategory("all")}
-          className={`px-5 py-2.5 rounded-sm text-sm font-semibold border transition-all cursor-pointer shrink-0 ${
-            activeCategory === "all"
+          className={`px-4 py-2 md:px-5 md:py-2.5 rounded-sm text-xs md:text-sm font-semibold border transition-all cursor-pointer shrink-0 ${activeCategory === "all"
               ? "bg-[#0c2847] border-[#0c2847] text-white"
               : "border-gray-200 text-gray-600 hover:border-[#0c2847] hover:text-[#0c2847]"
-          }`}
+            }`}
         >
           Tous les Projets
         </button>
@@ -68,11 +68,10 @@ export default function ProjectFilters({
           <button
             key={category}
             onClick={() => onSelectCategory(category)}
-            className={`px-5 py-2.5 rounded-sm text-sm font-semibold border transition-all cursor-pointer shrink-0 ${
-              activeCategory === category
+            className={`px-4 py-2 md:px-5 md:py-2.5 rounded-sm text-xs md:text-sm font-semibold border transition-all cursor-pointer shrink-0 ${activeCategory === category
                 ? "bg-[#0c2847] border-[#0c2847] text-white"
                 : "border-gray-200 text-gray-600 hover:border-[#0c2847] hover:text-[#0c2847]"
-            }`}
+              }`}
           >
             {category}
           </button>
@@ -82,7 +81,7 @@ export default function ProjectFilters({
       {/* Right Navigation Arrow */}
       <button
         onClick={handleScrollRight}
-        className="w-10 h-10 bg-white hover:bg-gray-100 text-[#0c2847] border border-gray-200 flex items-center justify-center rounded-full transition-all shrink-0 cursor-pointer shadow-sm hover:scale-105"
+        className="hidden md:flex w-10 h-10 bg-white hover:bg-gray-100 text-[#0c2847] border border-gray-200 items-center justify-center rounded-full transition-all shrink-0 cursor-pointer shadow-sm hover:scale-105"
         aria-label="Faire défiler à droite"
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">

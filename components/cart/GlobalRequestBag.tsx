@@ -214,7 +214,8 @@ export default function GlobalRequestBag() {
 
       {/* 2. LEFT SIDE DRAWER */}
       <div
-        className={`fixed inset-y-0 left-0 max-w-[350px] w-full bg-white z-[999] shadow-2xl border-r border-gray-200 flex flex-col transition-transform duration-300 ${
+        translate="no"
+        className={`fixed inset-y-0 left-0 max-w-[350px] w-full bg-white z-[999] shadow-2xl border-r border-gray-200 flex flex-col transition-transform duration-300 notranslate ${
           isDrawerOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -224,7 +225,7 @@ export default function GlobalRequestBag() {
             <svg className="w-5 h-5 text-[#0c2847]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
-            <h3 className="text-base font-semibold text-[#0c2847]">
+            <h3 translate="no" className="text-base font-semibold text-[#0c2847] notranslate">
               Panier de Demande
             </h3>
           </div>
@@ -246,7 +247,7 @@ export default function GlobalRequestBag() {
               <svg className="w-12 h-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
               </svg>
-              <p className="text-gray-900 text-sm font-medium">Votre panier est vide.</p>
+              <p translate="no" className="text-gray-900 text-sm font-medium notranslate">Votre panier est vide.</p>
             </div>
           ) : (
             cartItems.map((item) => (
@@ -260,13 +261,14 @@ export default function GlobalRequestBag() {
                     src={item.image}
                     alt={item.name}
                     fill
+                    sizes="64px"
                     className="object-contain"
                   />
                 </div>
 
                 {/* Details */}
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-sm font-semibold text-[#0c2847] truncate">
+                  <h4 translate="no" className="text-sm font-semibold text-[#0c2847] truncate notranslate">
                     {item.name}
                   </h4>
                   <p className="text-xs text-gray-900 mt-0.5 font-semibold">

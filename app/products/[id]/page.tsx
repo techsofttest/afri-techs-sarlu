@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, use, useCallback, useEffect } from "react";
+import { useState, useMemo, use, useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import Header from "@/components/global/Header";
@@ -14,6 +14,7 @@ import ProductDetailsInfo from "@/components/products/ProductDetailsInfo";
 import ProductSpecsTable from "@/components/products/ProductSpecsTable";
 import ProductFaqAccordion from "@/components/products/ProductFaqAccordion";
 import ProductOrderCTA from "@/components/products/ProductOrderCTA";
+import Button from "@/components/ui/Button";
 
 import { mockProducts } from "@/components/products/data";
 
@@ -25,6 +26,8 @@ export default function ProductDetailPage({ params }: PageProps) {
   const { id } = use(params);
   const [quantity, setQuantity] = useState(1);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [isBottomBarVisible, setIsBottomBarVisible] = useState(true);
+  const footerRef = useRef<HTMLDivElement>(null);
 
   // Retrieve the current product
   const product = useMemo(() => {
@@ -107,6 +110,28 @@ export default function ProductDetailPage({ params }: PageProps) {
   const toggleFaq = (index: number) => {
     setActiveFaq(activeFaq === index ? null : index);
   };
+
+  // Observer to hide bottom bar when footer is visible
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // If footer is intersecting (visible), hide the bar. Otherwise, show it.
+        setIsBottomBarVisible(!entry.isIntersecting);
+      },
+      {
+        root: null, // observing relative to viewport
+        rootMargin: "0px",
+        threshold: 0.1 // 10% of the footer is visible
+      }
+    );
+
+    const currentFooterRef = footerRef.current;
+    if (currentFooterRef) {
+      observer.observe(currentFooterRef);
+    }
+
+    return () => { if (currentFooterRef) observer.unobserve(currentFooterRef) };
+  }, []);
 
   // Dynamic breadcrumb path
   const breadcrumbItems = useMemo(() => {
@@ -235,20 +260,20 @@ export default function ProductDetailPage({ params }: PageProps) {
     <div className="flex flex-col min-h-screen bg-white text-[#0c2847]">
       <Header forceSolidBg={true} />
 
-      <main className="flex-1 w-full pt-[97px]">
+      <main className="flex-1 w-full pt-[80px]">
         {/* Reused Breadcrumb Component */}
         <Breadcrumb items={breadcrumbItems} />
 
         {/* Unified Grid Layout for Page-Long Sticky Column */}
-        <section className="w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 py-12">
+        <section className="w-full max-w-[1440px] mx-auto px-0 lg:px-12 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            
+
             {/* LEFT COLUMN: Contains product details and all lower sections (lg:col-span-8) */}
             <div className="lg:col-span-8 flex flex-col gap-16">
-              
+
               {/* Upper Section: Gallery & Details side by side */}
-              <div className="flex flex-col md:flex-row gap-10 items-start">
-                
+              <div className="flex flex-col lg:flex-row gap-10 items-start px-4 md:px-8 lg:px-0">
+
                 {/* Image Gallery Component */}
                 <ProductGallery
                   galleryImages={galleryImages}
@@ -258,7 +283,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                 />
 
                 {/* Details & Price Component */}
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0 w-full">
                   <ProductDetailsInfo
                     tag={product.tag}
                     title={product.title}
@@ -274,6 +299,23 @@ export default function ProductDetailPage({ params }: PageProps) {
 
               </div>
 
+              {/* CTA for Mobile/Tablet - Placed below details, hidden on desktop */}
+              <div className="lg:hidden w-full px-4 md:px-8 lg:px-0 -mt-8">
+                <ProductOrderCTA
+                  currentPrice={currentPrice}
+                  subtotal={subtotal}
+                  quantity={quantity}
+                  product={{
+                    id: product.id,
+                    title: product.title,
+                    img: product.img,
+                    price: product.price,
+                    priceValue: product.priceValue,
+                    categoryName: product.categoryName
+                  }}
+                />
+              </div>
+
               {/* Technical Specifications Component */}
               <ProductSpecsTable
                 desc={product.desc}
@@ -285,7 +327,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                 <h2 className="text-[24px] font-bold text-[#0c2847] uppercase tracking-wider mb-6 pb-2 border-b border-gray-100 font-sans">
                   Galerie Images
                 </h2>
-                
+
                 <div className="flex flex-col gap-2">
                   {/* First 4 images as 2-column grid */}
                   <div className="grid grid-cols-2 gap-2">
@@ -318,14 +360,14 @@ export default function ProductDetailPage({ params }: PageProps) {
 
               {/* Recommendations Section (Premium slider design matched to home page) */}
               {recommendations.length > 0 && (
-                <div>
+                <div className="px-4 md:px-8 lg:px-0">
                   <h2 className="text-[24px] font-bold text-[#0c2847] uppercase tracking-wider mb-8 font-sans">
                     Produits Recommandés
                   </h2>
 
                   <div className="relative">
                     {/* Embla Viewport */}
-                    <div className="overflow-hidden" ref={emblaRef}>
+                    <div className="overflow-hidden lg:-ml-6" ref={emblaRef}>
                       <div className="flex -ml-6 select-none">
                         {recommendations.map((rec) => (
                           <div
@@ -362,7 +404,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                     {/* Left/Right Floating Navigation Buttons */}
                     <button
                       onClick={scrollPrev}
-                      className="absolute -left-4 top-1/3 -translate-y-1/2 z-20 w-8 h-8 bg-[#1f2937] hover:bg-[#374151] text-white flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer rounded-sm"
+                      className="absolute left-0 lg:-left-4 top-1/3 -translate-y-1/2 z-20 w-8 h-8 bg-[#1f2937] hover:bg-[#374151] text-white flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer rounded-sm"
                       aria-label="Solutions précédentes"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
@@ -371,7 +413,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                     </button>
                     <button
                       onClick={scrollNext}
-                      className="absolute -right-4 top-1/3 -translate-y-1/2 z-20 w-8 h-8 bg-[#1f2937] hover:bg-[#374151] text-white flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer rounded-sm"
+                      className="absolute right-0 lg:-right-4 top-1/3 -translate-y-1/2 z-20 w-8 h-8 bg-[#1f2937] hover:bg-[#374151] text-white flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer rounded-sm"
                       aria-label="Solutions suivantes"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
@@ -386,9 +428,8 @@ export default function ProductDetailPage({ params }: PageProps) {
                       <button
                         key={index}
                         onClick={() => scrollTo(index)}
-                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                          selectedIndex === index ? "w-12 bg-[#0c2847]" : "w-1.5 bg-gray-400 hover:bg-gray-600"
-                        }`}
+                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${selectedIndex === index ? "w-12 bg-[#0c2847]" : "w-1.5 bg-gray-400 hover:bg-gray-600"
+                          }`}
                         aria-label={`Slide ${index + 1}`}
                       />
                     ))}
@@ -399,7 +440,7 @@ export default function ProductDetailPage({ params }: PageProps) {
             </div>
 
             {/* RIGHT COLUMN: Sticky CTA Panel (lg:col-span-4) */}
-            <div className="lg:col-span-4 sticky top-[120px] z-20">
+            <div className="hidden lg:block lg:col-span-4 sticky top-[120px] z-20">
               <ProductOrderCTA
                 currentPrice={currentPrice}
                 subtotal={subtotal}
@@ -419,7 +460,48 @@ export default function ProductDetailPage({ params }: PageProps) {
         </section>
       </main>
 
-      <Footer />
+      <div ref={footerRef}>
+        <Footer />
+      </div>
+
+      {/* Mobile Fixed Bottom Action Bar */}
+      <div className={`fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-t border-gray-200 p-3 z-50 lg:hidden shadow-[0_-2px_10px_rgba(0,0,0,0.05)] transition-transform duration-300 ${isBottomBarVisible ? "translate-y-0" : "translate-y-full"}`}>
+        <div className="flex flex-col gap-3 w-full max-w-md mx-auto">
+          <Button
+            variant="secondary"
+            className="w-full justify-center py-3 text-[14px] font-bold gap-2"
+          >
+            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clipRule="evenodd" />
+            </svg>
+            Chatter maintenant
+          </Button>
+          <Button
+            variant="primary"
+            onClick={() => {
+              const event = new CustomEvent("open-request-modal", {
+                detail: {
+                  id: product.id,
+                  title: product.title,
+                  img: product.img,
+                  price: product.price,
+                  priceValue: product.priceValue,
+                  categoryName: product.categoryName,
+                  quantity: quantity,
+                  skipModal: true
+                }
+              });
+              window.dispatchEvent(event);
+            }}
+            className="w-full justify-center py-3 text-[14px] font-bold gap-2"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+            Faire une demande de devis
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

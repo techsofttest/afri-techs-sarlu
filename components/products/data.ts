@@ -249,7 +249,7 @@ export const mockProducts: Product[] = [
 ];
 
 export const categoriesList: Category[] = [
-  { id: "all", name: "Tous les Produits", img: "/sectors/export_import.png" },
+  { id: "all", name: "Toutes les Catégories", img: "/sectors/export_import.png" },
   { id: "agri", name: "Machinisme Agricole", img: "/sectors/machinisme_agricole2.png" },
   { id: "agro", name: "Agro-Commodités", img: "/sectors/agro_commodites.png" },
   { id: "solar", name: "Énergie Solaire", img: "/sectors/energie_verte.png" },

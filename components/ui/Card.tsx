@@ -12,6 +12,7 @@ interface CardProps {
   buttonText?: string;
   onButtonClick?: () => void;
   onCardClick?: () => void;
+  priority?: boolean;
   className?: string;
 }
 
@@ -26,6 +27,7 @@ export default function Card({
   buttonText = "Make an Enquiry",
   onButtonClick,
   onCardClick,
+  priority = false,
   className = ""
 }: CardProps) {
   if (variant === "overlay") {
@@ -39,20 +41,21 @@ export default function Card({
           src={img}
           alt={title}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+          sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
           className="object-cover group-hover:scale-105 transition-transform duration-500 z-0"
+          priority={priority}
         />
 
         {/* Dark Gradient Overlay for text readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent z-10" />
 
         {/* Tag Overlay */}
-        <span className="absolute top-3 left-3 bg-[#F0F4E3] text-[#0c2847] text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-[2px] font-bold z-20">
+        <span translate="no" className="absolute top-3 left-3 bg-[#F0F4E3] text-[#0c2847] text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-[2px] font-bold z-20 notranslate">
           {tag}
         </span>
 
         {/* Text Details Overlay with Lift Transition */}
-        <div className="p-6 relative z-20 transition-transform duration-300 ease-out transform translate-y-12 group-hover:translate-y-0">
+        <div className="p-4 md:p-6 relative z-20 transition-transform duration-300 ease-out transform translate-y-12 group-hover:translate-y-0">
           {location && (
             <span className="text-[11px] text-gray-300 font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <svg className="w-3.5 h-3.5 text-brand shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
@@ -62,16 +65,16 @@ export default function Card({
               {location}
             </span>
           )}
-          <h3 className="text-[18px] font-semibold text-white mb-2 leading-snug">
+          <h3 className="text-[17px] md:text-lg font-semibold text-white mb-2 leading-snug font-sans">
             {title}
           </h3>
 
           {/* Secondary button that fades in as the content lifts */}
-          <div className="mt-4 pt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-75">
+          <div className="mt-3 md:mt-4 pt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-75">
             <Button
               variant="white"
               size="sm"
-              className="w-auto px-5 py-2"
+              className="w-auto px-4 py-2 text-[13px] md:px-5 md:text-sm"
               onClick={(e) => {
                 e.stopPropagation();
                 if (onButtonClick) {
@@ -93,28 +96,29 @@ export default function Card({
   return (
     <div
       onClick={onCardClick}
-      className={`flex flex-col text-left bg-transparent w-full group relative overflow-hidden h-[330px] transition-all duration-300 cursor-pointer ${className}`}
+      className={`flex flex-col text-left bg-transparent w-full group relative overflow-hidden transition-all duration-300 cursor-pointer ${className}`}
     >
-      <div className="relative h-[180px] w-full rounded-lg overflow-hidden bg-gray-100 shrink-0 transition-all duration-300 group-hover:h-[135px]">
+      <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-gray-100 shrink-0">
         <Image
-          src={img.startsWith('/') ? img : `${img}?auto=format&fit=crop&w=600&q=80`}
+          src={img}
           alt={title}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-          className="object-cover pointer-events-none"
+          sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 20vw"
+          className="object-cover pointer-events-none group-hover:scale-105 transition-transform duration-300"
+          priority={priority}
         />
         {/* Tag Overlay */}
-        <span className="absolute top-3 left-3 bg-[#F0F4E3] text-[#0c2847] text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-[2px] font-bold z-10">
+        <span translate="no" className="absolute top-3 left-3 bg-[#F0F4E3] text-[#0c2847] text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-[2px] font-bold z-10 notranslate">
           {tag}
         </span>
       </div>
       <div className="pt-3 flex flex-col flex-1 items-start w-full">
-        <h4 className="text-[18px] font-semibold mb-1 leading-snug line-clamp-1 font-sans">{title}</h4>
+        <h4 className="text-[17px] md:text-[18px] font-semibold mb-1 leading-snug line-clamp-1 font-sans">{title}</h4>
         <p className="text-[13px] text-[#5a5a5a] mb-2 line-clamp-2 min-h-[40px]">{desc}</p>
 
         <div className="mt-2 w-full flex flex-col">
-          {price && (
-            <div className="text-[22px] font-bold text-[#0c2847]">
+          {price &&
+            <div className="text-[20px] md:text-[22px] font-bold text-[#0c2847]">
               {price.includes("/") ? (
                 <>
                   {price.split("/")[0].trim()}{" "}
@@ -123,8 +127,7 @@ export default function Card({
               ) : (
                 price
               )}
-            </div>
-          )}
+            </div>}
 
           <div className="w-full h-0 opacity-0 group-hover:h-9 group-hover:opacity-100 transition-all duration-300 overflow-hidden mt-1.5 mb-1 shrink-0">
             <Button

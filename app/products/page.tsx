@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Header from "@/components/global/Header";
 import Footer from "@/components/global/Footer";
 import Breadcrumb from "@/components/products/Breadcrumb";
@@ -9,7 +10,7 @@ import CategoriesGrid from "@/components/products/CategoriesGrid";
 import ProductsGrid from "@/components/products/ProductsGrid";
 import { mockProducts, categoriesList } from "@/components/products/data";
 
-export default function ProductsPage() {
+function ProductsPageContent() {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [priceRange, setPriceRange] = useState<number>(20000);
@@ -22,6 +23,43 @@ export default function ProductsPage() {
 
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+
+  const searchParams = useSearchParams();
+
+  // Sync state with URL search parameters (from header search bar redirects)
+  useEffect(() => {
+    const qSearch = searchParams.get("search") || "";
+    const qCategory = searchParams.get("category") || "all";
+    setSearch(qSearch);
+
+    // If a search query is active, reset category to 'all' to show the item across categories
+    if (qSearch) {
+      setSelectedCategory("all");
+    } else {
+      setSelectedCategory(qCategory);
+    }
+  }, [searchParams]);
+
+  // Listen to real-time custom search event triggers from the Header search bar
+  useEffect(() => {
+    const handleSearchQueryChanged = (e: Event) => {
+      const customEvent = e as CustomEvent<string>;
+      setSearch(customEvent.detail);
+      setSelectedCategory("all");
+    };
+    const handleSearchCategoryChanged = (e: Event) => {
+      const customEvent = e as CustomEvent<string>;
+      setSearch("");
+      setSelectedCategory(customEvent.detail);
+    };
+
+    window.addEventListener("search-query-changed", handleSearchQueryChanged);
+    window.addEventListener("search-category-changed", handleSearchCategoryChanged);
+    return () => {
+      window.removeEventListener("search-query-changed", handleSearchQueryChanged);
+      window.removeEventListener("search-category-changed", handleSearchCategoryChanged);
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -81,13 +119,26 @@ export default function ProductsPage() {
     <div className="flex flex-col min-h-screen bg-white text-[#0c2847]">
       <Header forceSolidBg={true} />
 
-      <main className="flex-1 w-full pt-[97px]">
-        <Breadcrumb />
+      <main className="flex-1 w-full pt-[80px]">
+        <Breadcrumb>
+          {/* Mobile Filters Toggle Button - Now inside the sticky breadcrumb */}
+          <div className="lg:hidden">
+            <button
+              onClick={() => setIsMobileFiltersOpen(true)}
+              className="flex items-center gap-1.5 border border-gray-300 px-4 py-2 text-[13px] font-semibold rounded-sm hover:bg-gray-50 cursor-pointer bg-white"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+              </svg>
+              Filtres
+            </button>
+          </div>
+        </Breadcrumb>
 
         {/* Desktop Layout Container */}
         <section className="w-full max-w-[1440px] mx-auto pl-6 pr-6 md:pl-16 md:pr-16 lg:pl-0 lg:pr-24 py-12">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            
+
             {/* Left Sidebar Filter (Encapsulates both Desktop Aside and Mobile Drawer) */}
             <FilterSidebar
               search={search}
@@ -107,26 +158,18 @@ export default function ProductsPage() {
 
             {/* Right Products & Categories Area */}
             <div className="lg:col-span-3">
-              {/* Categories listed on top */}
-              <CategoriesGrid
-                categoriesList={categoriesList}
-                selectedCategory={selectedCategory}
-                setSelectedCategory={setSelectedCategory}
-              />
+              {/* Categories listed on top, hidden during search results */}
+              {!search && (
+                <CategoriesGrid
+                  categoriesList={categoriesList}
+                  selectedCategory={selectedCategory}
+                  setSelectedCategory={setSelectedCategory}
+                />
+              )}
 
               {/* Top controls / header for products list */}
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-gray-200 pb-5 mb-8">
+              <div className="flex flex-row justify-between items-center gap-4 border-b border-gray-200 pb-5 mb-8">
                 <div className="flex items-center gap-3">
-                  {/* Mobile Filters Toggle Button */}
-                  <button
-                    onClick={() => setIsMobileFiltersOpen(true)}
-                    className="lg:hidden flex items-center gap-1.5 border border-gray-300 px-4 py-2 text-[13px] font-semibold rounded-sm hover:bg-gray-50 cursor-pointer"
-                  >
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-                    </svg>
-                    Filtres
-                  </button>
                   <span className="text-[14px] font-medium text-gray-500">
                     {`${filteredProducts.length} produit${filteredProducts.length > 1 ? "s" : ""} trouvé${filteredProducts.length > 1 ? "s" : ""}`}
                   </span>
@@ -160,5 +203,13 @@ export default function ProductsPage() {
 
       <Footer />
     </div>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <ProductsPageContent />
+    </Suspense>
   );
 }

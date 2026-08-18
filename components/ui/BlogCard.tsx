@@ -10,6 +10,7 @@ interface BlogCardProps {
   date: string;
   author: string;
   category: string;
+  borderless?: boolean;
 }
 
 export default function BlogCard({
@@ -19,12 +20,14 @@ export default function BlogCard({
   shortDesc,
   date,
   author,
-  category
+  category,
+  borderless = false
 }: BlogCardProps) {
   return (
     <Link
       href={`/blogs/${slug}`}
-      className="flex flex-col text-left bg-transparent w-full group relative overflow-hidden transition-all duration-300 cursor-pointer border border-gray-100 rounded-2xl p-4 hover:border-gray-200"
+      className={`flex flex-col text-left bg-transparent w-full group relative overflow-hidden transition-all duration-300 cursor-pointer ${borderless ? "" : "border border-gray-100 rounded-2xl p-4 hover:border-gray-200"
+        }`}
     >
       {/* Image with zoom on hover */}
       <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-gray-100 shrink-0">
@@ -43,22 +46,22 @@ export default function BlogCard({
       {/* Text content */}
       <div className="pt-4 flex flex-col flex-1 items-start w-full">
         {/* Meta Info */}
-        <div className="flex items-center gap-3 text-xs text-gray-500 mb-2 font-medium">
+        <div className="flex flex-wrap items-center gap-1.5 md:gap-3 text-[10px] md:text-xs text-gray-500 mb-2 font-medium">
           <span>{date}</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-gray-300" />
-          <span>Par {author}</span>
+          <span className="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-gray-300 shrink-0" />
+          <span className="line-clamp-1">Par {author}</span>
         </div>
 
-        <h4 className="text-[20px] font-bold mb-2 leading-snug line-clamp-2 font-sans text-[#0c2847]">
+        <h4 className="text-[15px] md:text-[20px] font-bold mb-1.5 md:mb-2 leading-snug line-clamp-2 font-sans text-[#0c2847]">
           {title}
         </h4>
-        <p className="text-[14px] text-gray-600 mb-4 line-clamp-2 min-h-[40px]">
+        <p className="text-[12px] md:text-[14px] text-gray-600 mb-3 md:mb-4 line-clamp-2 min-h-[32px] md:min-h-[40px]">
           {shortDesc}
         </p>
 
         {/* Read More link */}
         <div className="mt-auto">
-          <span className="inline-flex items-center text-[#0c2847] gap-1.5 text-[14px] font-semibold transition-colors underline-offset-2 group-hover:underline">
+          <span className="inline-flex items-center text-[#0c2847] gap-1.5 text-[12px] md:text-[14px] font-semibold transition-colors underline-offset-2 group-hover:underline">
             Lire l&apos;article
             <span className="transform group-hover:translate-x-1 transition-transform duration-200">→</span>
           </span>

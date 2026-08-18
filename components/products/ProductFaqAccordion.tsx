@@ -18,7 +18,7 @@ export default function ProductFaqAccordion({
 }: ProductFaqAccordionProps) {
   return (
     <div>
-      <h2 className="text-[24px] font-bold text-[#0c2847] uppercase tracking-wider mb-6 pb-2 border-b border-gray-100">
+      <h2 className="text-[24px] font-bold text-[#0c2847] uppercase tracking-wider mb-6 pb-2 border-b border-gray-100 font-sans">
         Questions Fréquentes
       </h2>
       <div className="flex flex-col gap-4">

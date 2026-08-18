@@ -18,7 +18,7 @@ export default function BlogsPage() {
 
       {/* Blogs Grid Section */}
       <main className="flex-1 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-8">
           {blogsData.map((blog) => (
             <BlogCard
               key={blog.slug}

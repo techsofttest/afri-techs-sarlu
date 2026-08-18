@@ -2,10 +2,10 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#0c2847] text-white pt-20 pb-16 px-6 md:px-16 lg:px-24 relative overflow-hidden">
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-x-8 gap-y-12 relative z-10">
+    <footer translate="no" className="w-full bg-[#0c2847] text-white pt-20 pb-16 px-6 md:px-16 lg:px-24 relative overflow-hidden notranslate">
+      <div className="max-w-[1440px] mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-4 sm:gap-x-8 gap-y-12 relative z-10">
         {/* Company Info */}
-        <div className="flex flex-col items-start gap-6">
+        <div className="flex flex-col items-start gap-6 col-span-2 md:col-span-1 lg:col-span-1">
           <Image
             src="/logo/logo-white2.png"
             alt="AFRI TECHS Logo"
@@ -135,7 +135,7 @@ export default function Footer() {
         </div>
 
         {/* Contacts */}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 col-span-2 md:col-span-1 lg:col-span-1">
           <h3 className="text-[16px] font-bold uppercase tracking-wider text-brand">Contact</h3>
           <ul className="flex flex-col gap-4 text-[13px] text-gray-100">
             <li className="flex items-start gap-3">
