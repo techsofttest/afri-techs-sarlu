@@ -17,7 +17,7 @@ export default function ProductFaqAccordion({
   toggleFaq
 }: ProductFaqAccordionProps) {
   return (
-    <div>
+    <div className="px-4 md:px-8 lg:px-0">
       <h2 className="text-[24px] font-bold text-[#0c2847] uppercase tracking-wider mb-6 pb-2 border-b border-gray-100 font-sans">
         Questions Fréquentes
       </h2>

@@ -23,6 +23,14 @@ export default function LoginForm() {
 
   return (
     <>
+      <div className="lg:hidden mb-6">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#0c2847]/70 hover:text-[#0c2847]">
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          Retour à l'accueil
+        </Link>
+      </div>
       <h2 className="text-[28px] font-bold text-[#0c2847] mb-2">Connexion</h2>
       <p className="text-gray-500 text-sm mb-8">
         Bon retour. Entrez vos informations pour continuer.

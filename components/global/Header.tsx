@@ -352,8 +352,8 @@ export default function Header({ forceSolidBg = false }: HeaderProps = {}) {
   };
 
   // Client Action Handling
-  const handleLoginClick = () => router.push("/profile?tab=connexion");
-  const handleRegisterClick = () => router.push("/profile?tab=inscription");
+  const handleLoginClick = () => router.push("/login");
+  const handleRegisterClick = () => router.push("/register");
 
   // Floating Dropdown State Control
   const [loginDropdownOpen, setLoginDropdownOpen] = useState(false);
@@ -369,6 +369,19 @@ export default function Header({ forceSolidBg = false }: HeaderProps = {}) {
       setLoginDropdownOpen(false);
     }, 150);
   };
+
+  useEffect(() => {
+    const handleLoginOutside = (e: MouseEvent) => {
+      if (loginDropdownOpen) {
+        const container = document.getElementById("login-dropdown-container");
+        if (container && !container.contains(e.target as Node)) {
+          setLoginDropdownOpen(false);
+        }
+      }
+    };
+    document.addEventListener("mousedown", handleLoginOutside);
+    return () => document.removeEventListener("mousedown", handleLoginOutside);
+  }, [loginDropdownOpen]);
 
   // Transparent check matching home design system requirements
   const showTransparent = isHomePage && !scrollActive && !isHovered && !isProductsOpen && !isServicesOpen && !loginDropdownOpen && !forceSolidBg;
@@ -470,13 +483,18 @@ export default function Header({ forceSolidBg = false }: HeaderProps = {}) {
             </a>
 
             {/* Hover Login Dropdown (visible on all screens) */}
-            <div className="relative group/login py-2" onMouseEnter={handleLoginEnter} onMouseLeave={handleLoginLeave}>
+            <div id="login-dropdown-container" className="relative group/login py-2" onMouseEnter={handleLoginEnter} onMouseLeave={handleLoginLeave}>
               <button
-                onClick={() => {
-                  if (user) {
-                    router.push("/profile");
+                onClick={(e) => {
+                  if (window.innerWidth < 1024) {
+                    e.preventDefault();
+                    setLoginDropdownOpen(!loginDropdownOpen);
                   } else {
-                    handleLoginClick();
+                    if (user) {
+                      router.push("/profile");
+                    } else {
+                      handleLoginClick();
+                    }
                   }
                 }}
                 aria-label="Espace Client"
@@ -490,8 +508,12 @@ export default function Header({ forceSolidBg = false }: HeaderProps = {}) {
                 </span>
               </button>
 
-              {/* Dropdown Popover (hover active only on desktop) */}
-              <div className="absolute right-0 top-full pt-2 opacity-0 invisible lg:group-hover/login:opacity-100 lg:group-hover/login:visible transition-all duration-200 z-50 w-52">
+              {/* Dropdown Popover (hover active on desktop, click active on mobile) */}
+              <div className={`absolute right-0 top-full pt-2 transition-all duration-200 z-50 w-52 ${
+                loginDropdownOpen
+                  ? "opacity-100 visible"
+                  : "opacity-0 invisible lg:group-hover/login:opacity-100 lg:group-hover/login:visible"
+              }`}>
                 {/* Tooltip Arrow */}
                 <div className="w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[6px] border-b-[#0c2847] mx-auto absolute top-0.5 right-6" />
 

@@ -323,8 +323,8 @@ export default function ProductDetailPage({ params }: PageProps) {
               />
 
               {/* Gallery Grid */}
-              <div>
-                <h2 className="text-[24px] font-bold text-[#0c2847] uppercase tracking-wider mb-6 pb-2 border-b border-gray-100 font-sans">
+              <div className="px-4 md:px-8 lg:px-0">
+                <h2 className="text-[24px] font-bold text-[#0c2847] uppercase tracking-wider mb-6 pb-2 border-b border-gray-100 font-sans ">
                   Galerie Images
                 </h2>
 
@@ -372,7 +372,7 @@ export default function ProductDetailPage({ params }: PageProps) {
                         {recommendations.map((rec) => (
                           <div
                             key={rec.id}
-                            className="flex-[0_0_100%] min-w-0 sm:flex-[0_0_50%] md:flex-[0_0_33.33%] lg:flex-[0_0_25%] pl-6 flex flex-col text-left shrink-0"
+                            className="flex-[0_0_50%] min-w-0 md:flex-[0_0_40%] lg:flex-[0_0_33.333%] xl:flex-[0_0_25%] pl-6 flex flex-col text-left shrink-0"
                           >
                             <Card
                               tag={rec.tag}

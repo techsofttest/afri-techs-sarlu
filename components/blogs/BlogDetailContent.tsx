@@ -23,10 +23,6 @@ export default function BlogDetailContent({ blog }: BlogDetailContentProps) {
 
       {/* Meta Info */}
       <div className="flex items-center gap-4 text-sm text-gray-500 font-medium border-b border-gray-100 pb-4">
-        <span className="bg-brand/10 text-brand px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
-          {blog.category}
-        </span>
-        <span className="w-1.5 h-1.5 rounded-full bg-gray-300" />
         <span>Publié le {blog.date}</span>
         <span className="w-1.5 h-1.5 rounded-full bg-gray-300" />
         <span>Par <strong className="text-[#0c2847]">{blog.author}</strong></span>

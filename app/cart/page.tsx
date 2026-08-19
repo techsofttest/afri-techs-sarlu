@@ -98,14 +98,14 @@ export default function CartPage() {
               <div className="text-[12px] font-semibold text-[#0c2847] mb-2">
                 Panier d&apos;achat
               </div>
-              <h1 className="text-3xl font-semibold text-[#0c2847] leading-tight">
+              <h1 className="text-2xl sm:text-3xl font-semibold text-[#0c2847] leading-tight">
                 {user ? `Votre panier, ${user.firstName}` : "Votre panier"}
               </h1>
               <p className="text-gray-900 text-sm mt-1">Votre panier est actuellement vide.</p>
             </div>
 
             {/* Empty Box */}
-            <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
+            <div className="bg-white rounded-xl border border-gray-200 p-6 sm:p-12 text-center">
               <svg
                 className="w-16 h-16 text-gray-400 mx-auto mb-4"
                 fill="none"
@@ -137,7 +137,7 @@ export default function CartPage() {
                 <div className="text-[12px] font-semibold text-[#0c2847] mb-2">
                   Panier d&apos;achat
                 </div>
-                <h1 className="text-3xl font-semibold text-[#0c2847] leading-tight">
+                <h1 className="text-2xl sm:text-3xl font-semibold text-[#0c2847] leading-tight">
                   {user ? `Votre panier, ${user.firstName}` : "Votre panier"}
                 </h1>
                 <p className="text-gray-900 text-sm mt-1">

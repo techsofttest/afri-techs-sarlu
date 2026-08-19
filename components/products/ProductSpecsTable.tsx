@@ -17,7 +17,7 @@ export default function ProductSpecsTable({
   return (
     <>
       {/* Description */}
-      <div>
+      <div className="px-4 md:px-8 lg:px-0">
         <h2 className="text-[24px] font-bold text-[#0c2847] uppercase tracking-wider mb-5 pb-2 border-b border-gray-100 font-sans">
           Description
         </h2>
@@ -27,7 +27,7 @@ export default function ProductSpecsTable({
       </div>
 
       {/* Technical Specifications */}
-      <div>
+      <div className="px-4 md:px-8 lg:px-0">
         <h2 className="text-[24px] font-bold text-[#0c2847] uppercase tracking-wider mb-6 pb-2 border-b border-gray-100 font-sans">
           Spécifications Techniques
         </h2>

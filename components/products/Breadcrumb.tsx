@@ -7,7 +7,7 @@ interface BreadcrumbProps {
 
 export default function Breadcrumb({ items, children }: BreadcrumbProps) {
   return (
-    <div className="w-full bg-[#f8f9fa] border-b border-gray-200 lg:static sticky top-[80px] z-30">
+    <div className="w-full bg-[#f8f9fa] border-b border-gray-200 lg:static sticky top-[64px] lg:top-[97px] z-30">
       <div className="w-full max-w-[1440px] mx-auto flex justify-between items-center py-3.5 px-4 md:px-8 lg:px-12">
         <div className="flex items-center gap-2 text-[14px] text-[#0c2847] font-semibold">
           <a href="/" className="hover:text-black transition-colors">Accueil</a>

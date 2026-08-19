@@ -69,40 +69,40 @@ function QuoteDetailPageContent() {
 
       {/* Main Content Area - matching the same structure and padding of the cart page */}
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[110px] pb-16">
+        {/* Title Header */}
+        <div className="mb-8 flex flex-col gap-1 text-left">
+          <div className="text-[12px] font-semibold text-[#0c2847] mb-1">
+            Détails de la demande
+          </div>
+          <div className="flex justify-between items-center flex-wrap gap-4">
+            <h1 className="text-2xl sm:text-3xl font-semibold text-[#0c2847] leading-tight">
+              Devis <span translate="no" className="notranslate font-bold">{quote.id}</span>
+            </h1>
+          </div>
+          <p className="text-gray-900 text-sm mt-1">
+            Demande soumise le {quote.date} pour <span translate="no" className="notranslate font-semibold">{quote.items.length}</span> article(s).
+          </p>
+        </div>
+
         <div className="flex flex-col lg:flex-row gap-8 items-start">
 
-          {/* Column 1 — Title Header + Quote Items List */}
-          <div className="w-full lg:w-2/3 flex flex-col">
-            {/* Title Header */}
-            <div className="mb-8 flex flex-col gap-1 text-left">
-              <div className="text-[12px] font-semibold text-[#0c2847] mb-1">
-                Détails de la demande
-              </div>
-              <div className="flex justify-between items-center flex-wrap gap-4">
-                <h1 className="text-3xl font-semibold text-[#0c2847] leading-tight">
-                  Devis <span translate="no" className="notranslate font-bold">{quote.id}</span>
-                </h1>
-              </div>
-              <p className="text-gray-900 text-sm mt-1">
-                Demande soumise le {quote.date} pour <span translate="no" className="notranslate font-semibold">{quote.items.length}</span> article(s).
-              </p>
-            </div>
-
+          {/* Column 1 — Quote Items List */}
+          <div className="w-full lg:w-2/3 flex flex-col order-2 lg:order-1">
             {/* Quote Items List */}
             <div className="flex flex-col gap-4">
               {quote.items.map((item, index) => (
                 <div
                   key={index}
-                  className="bg-[#f8f9fa] rounded-xl border border-gray-200 p-5 flex flex-col sm:flex-row gap-5 items-center"
+                  className="bg-[#f8f9fa] rounded-xl border border-gray-200 p-3 sm:p-4 flex gap-3 sm:gap-4 items-center"
                 >
                   {/* Product Image */}
-                  <div className="relative w-24 h-24 rounded-lg overflow-hidden border border-gray-100 shrink-0 bg-white">
+                  <div className="relative w-16 h-16 sm:w-24 sm:h-24 rounded-lg overflow-hidden border border-gray-100 shrink-0 bg-white">
                     {item.image ? (
                       <Image
                         src={item.image}
                         alt={item.name}
                         fill
-                        className="object-contain p-2"
+                        className="object-contain p-1 sm:p-2"
                       />
                     ) : (
                       <span className="text-[10px] text-gray-400 font-medium">Aucune image</span>
@@ -110,35 +110,37 @@ function QuoteDetailPageContent() {
                   </div>
 
                   {/* Info details */}
-                  <div className="flex-1 min-w-0 text-center sm:text-left">
-                    <span className="text-[11px] font-semibold text-[#0c2847] block mb-1">
-                      Afri-techs Catalogue
-                    </span>
-                    <h3 className="text-base font-semibold text-[#0c2847] truncate mb-1">
-                      {item.name}
-                    </h3>
-                    <p className="text-[#0c2847] font-semibold text-sm">
-                      <span translate="no" className="notranslate">
-                        {item.price.toLocaleString("fr-FR")}
-                      </span>{" "}
-                      € / unité
-                    </p>
-                  </div>
-
-                  {/* Quantity & Item Total */}
-                  <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-6 w-full sm:w-auto shrink-0 border-t sm:border-t-0 pt-4 sm:pt-0">
-                    <div className="text-center sm:text-right">
-                      <p className="text-[11px] text-gray-900 font-medium">Quantité</p>
-                      <p className="text-sm font-semibold text-[#0c2847]">{item.quantity}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-[11px] text-gray-900 font-medium">Sous-total</p>
-                      <p className="text-base font-semibold text-[#0c2847]">
-                        <span translate="no" className="notranslate">
-                          {(item.price * item.quantity).toLocaleString("fr-FR")}
+                  <div className="flex-1 min-w-0 flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4">
+                    <div className="min-w-0 text-left">
+                      <span className="text-[10px] font-semibold text-[#0c2847]/80 block uppercase tracking-wider">
+                        Afri-techs Catalogue
+                      </span>
+                      <h3 className="text-sm sm:text-base font-bold text-[#0c2847] truncate">
+                        {item.name}
+                      </h3>
+                      <p className="text-xs text-gray-500">
+                        <span translate="no" className="notranslate font-semibold text-[#0c2847]/95">
+                          {item.price.toLocaleString("fr-FR")}
                         </span>{" "}
-                        €
+                        € / unité
                       </p>
+                    </div>
+
+                    {/* Quantity & Item Total */}
+                    <div className="flex items-center justify-between md:justify-end gap-6 pt-1.5 md:pt-0 border-t border-gray-200/50 md:border-none shrink-0">
+                      <div className="text-left md:text-right shrink-0">
+                        <p className="text-[9px] text-gray-400 font-medium uppercase tracking-wider leading-none mb-0.5">Quantité</p>
+                        <p className="text-xs sm:text-sm font-bold text-[#0c2847] leading-none">{item.quantity}</p>
+                      </div>
+                      <div className="text-right shrink-0 min-w-[70px]">
+                        <p className="text-[9px] text-gray-400 font-medium uppercase tracking-wider leading-none mb-0.5">Sous-total</p>
+                        <p className="text-xs sm:text-sm font-bold text-[#0c2847] leading-none">
+                          <span translate="no" className="notranslate">
+                            {(item.price * item.quantity).toLocaleString("fr-FR")}
+                          </span>{" "}
+                          €
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -147,7 +149,7 @@ function QuoteDetailPageContent() {
           </div>
 
           {/* Column 2 — Sticky Order Details & Summary Card (matching CartSummary design) */}
-          <div className="w-full lg:w-1/3">
+          <div className="w-full lg:w-1/3 order-1 lg:order-2">
             <div className="w-full bg-white rounded-xl border border-gray-200 p-6 sticky top-[110px] flex flex-col gap-6 text-left">
 
               {/* Client Header */}

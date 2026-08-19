@@ -38,7 +38,7 @@ export default function ProductOrderCTA({
   };
 
   return (
-    <div className="p-5 rounded-lg bg-[#f8f9fa] flex flex-col gap-5 border border-gray-100 w-full max-w-[380px] lg:ml-auto">
+    <div className="p-5 rounded-lg bg-[#f8f9fa] flex flex-col gap-5 border border-gray-100 w-full lg:max-w-[380px] lg:ml-auto">
       <div>
         <h3 className="text-[14px] font-bold text-[#0c2847] uppercase tracking-wider mb-3 pb-1.5 border-b border-gray-200 font-sans">
           Aperçu de la Commande

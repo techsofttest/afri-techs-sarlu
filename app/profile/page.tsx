@@ -107,7 +107,7 @@ function ProfileContent() {
     <div className="min-h-screen bg-white flex flex-col font-sans">
       <Header forceSolidBg />
 
-      <main className="flex-1 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 pt-[110px] pb-16">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 pt-[110px] pb-16">
         {/* Banner Welcome Message */}
         <div className="border-b border-gray-200 pb-6 mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>

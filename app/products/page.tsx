@@ -119,7 +119,7 @@ function ProductsPageContent() {
     <div className="flex flex-col min-h-screen bg-white text-[#0c2847]">
       <Header forceSolidBg={true} />
 
-      <main className="flex-1 w-full pt-[80px]">
+      <main className="flex-1 w-full pt-[64px] lg:pt-[97px]">
         <Breadcrumb>
           {/* Mobile Filters Toggle Button - Now inside the sticky breadcrumb */}
           <div className="lg:hidden">

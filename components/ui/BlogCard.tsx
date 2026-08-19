@@ -48,8 +48,8 @@ export default function BlogCard({
         {/* Meta Info */}
         <div className="flex flex-wrap items-center gap-1.5 md:gap-3 text-[10px] md:text-xs text-gray-500 mb-2 font-medium">
           <span>{date}</span>
-          <span className="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-gray-300 shrink-0" />
-          <span className="line-clamp-1">Par {author}</span>
+          <span className="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-gray-300 shrink-0 hidden md:inline" />
+          <span className="line-clamp-1 hidden md:inline">Par {author}</span>
         </div>
 
         <h4 className="text-[15px] md:text-[20px] font-bold mb-1.5 md:mb-2 leading-snug line-clamp-2 font-sans text-[#0c2847]">
