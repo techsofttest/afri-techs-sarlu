@@ -98,13 +98,14 @@ export default function Card({
       onClick={onCardClick}
       className={`flex flex-col text-left bg-transparent w-full group relative overflow-hidden transition-all duration-300 cursor-pointer ${className}`}
     >
-      <div className="relative aspect-[16/10] w-full rounded-lg overflow-hidden bg-gray-100 shrink-0">
+      {/* Image Container that shrinks on hover */}
+      <div className="relative h-[210px] group-hover:h-[170px] w-full rounded-lg overflow-hidden bg-gray-100 shrink-0 transition-all duration-300">
         <Image
           src={img}
           alt={title}
           fill
           sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 20vw"
-          className="object-cover pointer-events-none group-hover:scale-105 transition-transform duration-300"
+          className="object-cover pointer-events-none group-hover:scale-105 transition-transform duration-350"
           priority={priority}
         />
         {/* Tag Overlay */}
@@ -112,28 +113,34 @@ export default function Card({
           {tag}
         </span>
       </div>
-      <div className="pt-3 flex flex-col flex-1 items-start w-full">
-        <h4 className="text-[17px] md:text-[18px] font-semibold mb-1 leading-snug line-clamp-1 font-sans">{title}</h4>
-        <p className="text-[13px] text-[#5a5a5a] mb-2 line-clamp-2 min-h-[40px]">{desc}</p>
 
-        <div className="mt-2 w-full flex flex-col">
+      {/* Details Container */}
+      <div className="pt-3 flex flex-col flex-1 w-full min-h-0">
+        <div className="flex flex-col w-full">
+          <h4 className="text-[16px] md:text-[17px] font-semibold mb-1 leading-snug line-clamp-1 font-sans text-[#0c2847]">{title}</h4>
+          <p className="text-[12px] md:text-[13px] text-[#5a5a5a] mb-1 line-clamp-2 leading-relaxed">{desc}</p>
+        </div>
+
+        <div className="w-full flex flex-col mt-1.5">
           {price &&
-            <div className="text-[20px] md:text-[22px] font-bold text-[#0c2847]">
+            <div className="text-[18px] md:text-[20px] font-bold text-[#0c2847] mb-1">
               {price.includes("/") ? (
                 <>
                   {price.split("/")[0].trim()}{" "}
-                  <span className="text-[14px] text-gray-500 font-normal">/ {price.split("/").slice(1).join("/").trim()}</span>
+                  <span className="text-[12px] text-gray-500 font-normal">/ {price.split("/").slice(1).join("/").trim()}</span>
                 </>
               ) : (
                 price
               )}
-            </div>}
+            </div>
+          }
 
-          <div className="w-full h-0 opacity-0 group-hover:h-9 group-hover:opacity-100 transition-all duration-300 overflow-hidden mt-1.5 mb-1 shrink-0">
+          {/* Button slides/fades in */}
+          <div className="w-full h-0 opacity-0 group-hover:h-9 group-hover:opacity-100 transition-all duration-300 overflow-hidden mt-1">
             <Button
               variant="primary"
               size="sm"
-              className="w-full py-1.5 text-[12px]"
+              className="w-full py-2 text-[12px] font-semibold"
               onClick={(e) => {
                 e.stopPropagation();
                 if (onButtonClick) {
